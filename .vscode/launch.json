@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Entraîner (src.train)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.train",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Évaluer (src.evaluate)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.evaluate",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

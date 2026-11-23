@@ -1,0 +1,19 @@
+# Environnement et caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Couches de données régénérées par le notebook (Bronze, Silver, Gold)
+data/bronze/
+data/silver/
+data/gold/
+data/processed/*
+!**/.gitkeep
+
+# Versionnés (livrables exigés par l'énoncé) :
+#   data/raw/  -> jeux de données sources
+#   models/    -> modèle sérialisé
+
+# Énoncé : document de l'école, non diffusé publiquement
+docs/Enonce*.pdf
