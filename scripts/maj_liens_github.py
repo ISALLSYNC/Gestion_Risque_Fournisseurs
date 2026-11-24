@@ -31,7 +31,12 @@ FICHIERS = {
     "risque_fournisseur_echantillon.csv": f"{DEPOT}/blob/{BRANCHE}/data/raw/risque_fournisseur_echantillon.csv",
     "referentiel_categorie_achat.csv": f"{DEPOT}/blob/{BRANCHE}/data/raw/referentiel_categorie_achat.csv",
     "docs/dictionnaire_donnees.csv": f"{DEPOT}/blob/{BRANCHE}/docs/dictionnaire_donnees.csv",
+    "models/model.joblib": f"{DEPOT}/blob/{BRANCHE}/models/model.joblib",
 }
+# Classes de bibliothèques dont la documentation ne suit pas un modèle d'adresse commun
+DOCS_PRECIS = {"fastapi.testclient.TestClient": "https://fastapi.tiangolo.com/tutorial/testing/"}
+# Points d'accès de l'API cités dans le texte -> fonction qui les implémente (src/api.py)
+ROUTES = {"GET /sante": "sante", "POST /score": "score"}
 
 
 def index_du_projet() -> dict:
@@ -85,7 +90,8 @@ def main() -> None:
         source = "".join(cellule["source"])
         if cellule["cell_type"] == "markdown":
             texte = retirer_liens(source)
-            for nom, lien in sorted({**{k: v[1] for k, v in projet.items()}, **FICHIERS}.items(),
+            routes = {r: projet[f][1] for r, f in ROUTES.items() if f in projet}
+            for nom, lien in sorted({**{k: v[1] for k, v in projet.items()}, **FICHIERS, **routes}.items(),
                                     key=lambda kv: -len(kv[0])):
                 motif = r"(?<!\[)`" + re.escape(nom) + r"(\(\))?`(?!\])"
                 texte, n = re.subn(motif, lambda m: f"[{m.group(0)}]({lien})", texte)
@@ -107,6 +113,8 @@ def main() -> None:
                         importes[nom] = projet[a.name][1]
                     elif n.module == "src" and a.name == "config":
                         importes["config"] = FICHIERS["src/config.py"]
+                    elif f"{n.module}.{a.name}" in DOCS_PRECIS:
+                        importes[nom] = DOCS_PRECIS[f"{n.module}.{a.name}"]
                     elif racine in DOCS:
                         importes[nom] = DOCS[racine].format(chemin=f"{n.module}.{a.name}")
         liens = {}
