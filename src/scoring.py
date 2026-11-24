@@ -23,6 +23,7 @@ from src.gold import (IDENTIFIANT, VARIABLES_CATEGORIELLES, VARIABLES_MODELE, VA
 from src.modeles import METRIQUES, candidats
 from src.silver import construire_silver
 
+ORDRE_NIVEAUX = {"Élevé": 0, "Modéré": 1, "Faible": 2}  # files de travail, de la plus urgente à la moins urgente
 C_RETENU = 0.01  # 9.5 « Choix du réglage final de la régression logistique »
 AVERTISSEMENT = ("Aide à la décision : le score hiérarchise le panel, la décision finale revient à l'acheteur, "
                  "après examen du contexte et échange avec le fournisseur.")
@@ -125,6 +126,7 @@ def contributions(modele, X: pd.DataFrame) -> pd.DataFrame:
 
 
 def formater_valeur(v) -> str:
+    """Valeur lisible pour la fiche (une décimale, « manquante » si absente)."""
     if pd.isna(v):
         return "manquante"
     return f"{v:.1f}".rstrip("0").rstrip(".") if isinstance(v, float) else str(v)
@@ -144,14 +146,18 @@ def scorer(brut: pd.DataFrame, artefact: dict, date_scoring: date | None = None)
     X = df[VARIABLES_MODELE]
     proba = modele.predict_proba(X)[:, 1]
     contrib = contributions(modele, X)
-    facteurs = [
-        "; ".join(f"{LIBELLES.get(v, v)} : {formater_valeur(X.at[i, v])}"
-                  for v in ligne[ligne > 0].sort_values(ascending=False).index[:config.NB_FACTEURS])
-        or "aucun facteur aggravant"
-        for i, ligne in contrib.iterrows()
-    ]
-    manquantes = [", ".join(LIBELLES.get(v, v) for v in VARIABLES_SOURCE if pd.isna(X.at[i, v])) or "aucune"
-                  for i in X.index]
+    # Facteurs : les variables à contribution positive la plus forte (calcul vectorisé)
+    noms_contrib, valeurs_contrib = contrib.columns.to_numpy(), contrib.to_numpy()
+    tri = np.argsort(-valeurs_contrib, axis=1)[:, :config.NB_FACTEURS]
+    valeurs_x = X[list(noms_contrib)].to_numpy(dtype=object)
+    facteurs = []
+    for r, colonnes in enumerate(tri):
+        retenues = [c for c in colonnes if valeurs_contrib[r, c] > 0]
+        facteurs.append("; ".join(f"{LIBELLES.get(noms_contrib[c], noms_contrib[c])} : {formater_valeur(valeurs_x[r, c])}"
+                                  for c in retenues) or "aucun facteur aggravant")
+    absentes = X[VARIABLES_SOURCE].isna().to_numpy()
+    manquantes = [", ".join(LIBELLES.get(v, v) for v, a in zip(VARIABLES_SOURCE, ligne) if a) or "aucune"
+                  for ligne in absentes]
     poids = df["criticite"].map(config.POIDS_CRITICITE)
     fiches = pd.DataFrame({
         "fournisseur_id": df[IDENTIFIANT].to_numpy(),
@@ -166,7 +172,27 @@ def scorer(brut: pd.DataFrame, artefact: dict, date_scoring: date | None = None)
         "date_scoring": date_scoring.isoformat(),
         "contestable_jusqu_au": (date_scoring + timedelta(days=config.DELAI_CONTESTATION_JOURS)).isoformat(),
     })
-    ordre_niveau = fiches["niveau"].map({"Élevé": 0, "Modéré": 1, "Faible": 2})
+    ordre_niveau = fiches["niveau"].astype(object).map(ORDRE_NIVEAUX).astype("int64")
     fiches = fiches.assign(_ordre=ordre_niveau).sort_values(["_ordre", "priorite"], ascending=[True, False])
     fiches.insert(0, "rang", range(1, len(fiches) + 1))
     return fiches.drop(columns="_ordre").reset_index(drop=True)
+
+
+def alertes_changement_niveau(precedentes: pd.DataFrame, actuelles: pd.DataFrame) -> pd.DataFrame:
+    """Batch mensuel : fournisseurs dont le niveau a changé depuis le scoring précédent.
+
+    Seuls ces fournisseurs donnent lieu à une alerte à leur acheteur : les autres attendent la
+    revue de panel annuelle. Un fournisseur absent du scoring précédent est signalé « Nouveau ».
+    """
+    avant = precedentes.set_index("fournisseur_id")["niveau"].rename("niveau_precedent")
+    joint = actuelles.set_index("fournisseur_id")[["niveau", "probabilite", "priorite"]].join(avant, how="left")
+    joint["niveau_precedent"] = joint["niveau_precedent"].fillna("Nouveau")
+    alertes = joint[joint["niveau"] != joint["niveau_precedent"]].copy()
+    rang = {k: float(v) for k, v in ORDRE_NIVEAUX.items()}
+    ecart = (alertes["niveau_precedent"].astype(object).map(rang).astype("float64")
+             - alertes["niveau"].astype(object).map(rang).astype("float64"))
+    alertes["evolution"] = np.select([alertes["niveau_precedent"] == "Nouveau", ecart > 0],
+                                     ["nouveau fournisseur", "hausse du risque"], "baisse du risque")
+    alertes = alertes.assign(_ordre=alertes["niveau"].astype(object).map(rang).astype("float64"))
+    return (alertes.sort_values(["_ordre", "priorite"], ascending=[True, False]).drop(columns="_ordre")
+            [["niveau_precedent", "niveau", "evolution", "probabilite", "priorite"]].reset_index())

@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from src import api, config
 from src.bronze import create_bronze, load_bronze
 from src.gold import CIBLE, VARIABLES_MODELE, construire_gold, separer_train_test
-from src.scoring import COLONNES_A_POSTERIORI, charger, contributions, entrainer_et_sauvegarder, preparer, scorer
+from src.scoring import COLONNES_A_POSTERIORI, alertes_changement_niveau, charger, contributions, entrainer_et_sauvegarder, preparer, scorer
 from src.silver import construire_silver
 from tests.test_bronze import bronze_tmp  # noqa: F401
 
@@ -75,3 +75,16 @@ def test_api(contexte, monkeypatch):
     corps["fournisseurs"][0]["categorie_achat"] = "Catégorie inconnue"
     assert client.post("/score", json=corps).status_code == 422
     api.artefact.cache_clear()
+
+
+def test_alertes_changement_niveau(contexte):
+    avant = scorer(contexte["echantillon"], contexte["artefact"])
+    apres_brut = contexte["echantillon"].copy()
+    faible = avant.loc[avant["niveau"] == "Faible", "fournisseur_id"].iloc[0]
+    ligne = apres_brut["fournisseur_id"] == faible
+    apres_brut.loc[ligne, ["sante_financiere_note", "capacite_production", "retards_livraison_passes_pct"]] = ["2", "2", "80"]
+    apres = scorer(apres_brut, contexte["artefact"])
+    alertes = alertes_changement_niveau(avant[avant["fournisseur_id"] != avant["fournisseur_id"].iloc[-1]], apres)
+    assert alertes.set_index("fournisseur_id").loc[faible, "evolution"] == "hausse du risque"
+    assert (alertes["evolution"] == "nouveau fournisseur").sum() == 1
+    assert len(alertes_changement_niveau(avant, avant)) == 0  # rien ne change : aucune alerte
