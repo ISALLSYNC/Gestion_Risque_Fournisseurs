@@ -124,7 +124,7 @@ def contributions(modele, X: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(contrib, columns=noms, index=X.index).T.groupby(variable_source).sum().T
 
 
-def _valeur(v) -> str:
+def formater_valeur(v) -> str:
     if pd.isna(v):
         return "manquante"
     return f"{v:.1f}".rstrip("0").rstrip(".") if isinstance(v, float) else str(v)
@@ -145,7 +145,7 @@ def scorer(brut: pd.DataFrame, artefact: dict, date_scoring: date | None = None)
     proba = modele.predict_proba(X)[:, 1]
     contrib = contributions(modele, X)
     facteurs = [
-        "; ".join(f"{LIBELLES.get(v, v)} : {_valeur(X.at[i, v])}"
+        "; ".join(f"{LIBELLES.get(v, v)} : {formater_valeur(X.at[i, v])}"
                   for v in ligne[ligne > 0].sort_values(ascending=False).index[:config.NB_FACTEURS])
         or "aucun facteur aggravant"
         for i, ligne in contrib.iterrows()
