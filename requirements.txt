@@ -8,3 +8,6 @@ jupyter
 ipykernel
 pytest
 pyarrow
+fastapi
+uvicorn
+httpx
