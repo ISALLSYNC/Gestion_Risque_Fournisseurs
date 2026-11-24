@@ -34,3 +34,18 @@ def test_validation_croisee_baseline_au_niveau_du_hasard():
     res = validation_croisee(candidats(), X, y, n_plis=3)
     assert abs(res.iloc[0]["ROC-AUC moyenne"] - 0.5) < 1e-9
     assert res.iloc[1]["ROC-AUC moyenne"] > 0.6  # la régression logistique apprend le signal
+
+
+def test_seuils_issus_de_la_regle_de_cout():
+    from src import config
+    assert config.SEUIL_MODERE == 0.25 and config.SEUIL_ELEVE == 0.5
+
+
+def test_niveau_de_risque_et_cout():
+    from src.entrainement import cout_par_seuil, niveau_de_risque
+    niveaux = niveau_de_risque(np.array([0.10, 0.25, 0.49, 0.50, 0.90]))
+    assert niveaux.astype(str).tolist() == ["Faible", "Modéré", "Modéré", "Élevé", "Élevé"]
+    y = pd.Series([0, 1, 1, 0])
+    proba = np.array([0.1, 0.9, 0.2, 0.6])
+    # seuil 0,50 : 1 rupture manquée (proba 0,2) x k=3 + 1 alerte injustifiée (proba 0,6) = 4 pour 4 fournisseurs
+    assert cout_par_seuil(proba, y, k=3, seuils=np.array([0.5])).iloc[0] == 1000.0

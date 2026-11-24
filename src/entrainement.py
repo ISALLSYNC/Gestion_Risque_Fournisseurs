@@ -104,6 +104,22 @@ def performance_par_groupe(proba: np.ndarray, y: pd.Series, groupes: pd.Series) 
     return pd.DataFrame(lignes).set_index("groupe").round(3)
 
 
+def cout_par_seuil(proba: np.ndarray, y: pd.Series, k: float, seuils=np.arange(0.05, 0.951, 0.01)) -> pd.Series:
+    """Coût total pour 1 000 fournisseurs : k x (fournisseurs à risque manqués) + (alertes injustifiées).
+
+    Unité : le coût d'une action engagée à tort ; une rupture subie coûte k unités.
+    """
+    y = np.asarray(y)
+    cout = [(k * ((proba < s) & (y == 1)).sum() + ((proba >= s) & (y == 0)).sum()) * 1000 / len(y) for s in seuils]
+    return pd.Series(cout, index=np.round(seuils, 2), name=f"coût (k={k})")
+
+
+def niveau_de_risque(proba: np.ndarray) -> pd.Series:
+    """Niveau de risque à partir de la probabilité et des seuils paramétrés dans config."""
+    return pd.Series(pd.cut(proba, [-np.inf, config.SEUIL_MODERE, config.SEUIL_ELEVE, np.inf],
+                            labels=["Faible", "Modéré", "Élevé"], right=False))
+
+
 def table_des_seuils(proba: np.ndarray, y: pd.Series, seuils=np.arange(0.10, 0.71, 0.05)) -> pd.DataFrame:
     """Pour chaque seuil : rappel, précision, alertes et ruptures manquées pour 1 000 fournisseurs."""
     y = np.asarray(y)

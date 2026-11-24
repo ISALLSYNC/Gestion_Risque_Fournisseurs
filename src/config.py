@@ -26,5 +26,12 @@ SEL_PSEUDONYMISATION = "demo-certification-2026"
 MODEL_FILE = MODELS_DIR / "model.joblib"
 
 TARGET = "risque_defaut"
+
+# Seuils de décision (paramétrables, à valider avec la direction des achats).
+# Règle de coût : seuil = 1 / (1 + k), k = coût d'une rupture subie / coût de l'action engagée à tort.
+RAPPORT_COUT_SURVEILLANCE = 3   # k pour une surveillance légère -> seuil 0,25
+RAPPORT_COUT_ACTION_LOURDE = 1  # k pour une action lourde (audit, double sourcing) -> seuil 0,50
+SEUIL_MODERE = 1 / (1 + RAPPORT_COUT_SURVEILLANCE)
+SEUIL_ELEVE = 1 / (1 + RAPPORT_COUT_ACTION_LOURDE)
 TEST_SIZE = 0.2
 RANDOM_STATE = 42
