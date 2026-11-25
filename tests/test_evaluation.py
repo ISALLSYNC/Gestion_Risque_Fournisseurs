@@ -32,3 +32,11 @@ def test_equite_par_groupe():
     assert res.loc["A", "détection 0.50 (%)"] == 100 and res.loc["A", "fausses alertes 0.50 (%)"] == 50
     assert res.loc["B", "détection 0.50 (%)"] == 0 and res.loc["B", "fausses alertes 0.50 (%)"] == 0
     assert isinstance(res, pd.DataFrame)
+
+
+def test_anticipation_ruptures():
+    from src.evaluation import anticipation_ruptures
+    niveaux = ["Élevé", "Modéré", "Faible", "Faible"]
+    res = anticipation_ruptures(niveaux, rupture=[1, 1, 0, 0], gravite=[3, 1, 0, 0])
+    assert res.loc["Élevé", "ruptures anticipées (%)"] == 50 and res.loc["Élevé", "gravité couverte (%)"] == 75
+    assert res.loc["Élevé + Modéré", "ruptures anticipées (%)"] == 100 and res.loc["Élevé + Modéré", "gain sur le hasard (x)"] == 2

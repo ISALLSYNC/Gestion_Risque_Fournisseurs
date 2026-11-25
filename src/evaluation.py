@@ -89,3 +89,25 @@ def equite_par_groupe(y, proba, groupes, seuils=(config.SEUIL_MODERE, config.SEU
             ligne[f"détection {s:.2f} (%)"] = 100 * (alerte & (d["y"] == 1)).sum() / max((d["y"] == 1).sum(), 1)
         lignes.append(ligne)
     return pd.DataFrame(lignes).set_index("groupe").round(1)
+
+
+def anticipation_ruptures(niveaux, rupture, gravite) -> pd.DataFrame:
+    """Ruptures réellement survenues que l'outil avait signalées AVANT qu'elles se produisent.
+
+    Pour chaque périmètre d'alerte (niveau Élevé seul ; niveaux Élevé et Modéré), compare la part des
+    ruptures anticipées à celle qu'obtiendrait une sélection au hasard du même nombre de fournisseurs.
+    La gravité (montant de la défaillance constatée) mesure la part du préjudice couverte.
+    """
+    df = pd.DataFrame({"niveau": np.asarray(niveaux), "rupture": np.asarray(rupture, dtype=float),
+                       "gravite": np.asarray(gravite, dtype=float)})
+    lignes = []
+    for nom, perimetre in [("Élevé", ["Élevé"]), ("Élevé + Modéré", ["Élevé", "Modéré"])]:
+        alerte = df["niveau"].isin(perimetre)
+        part_panel = 100 * alerte.mean()
+        anticipees = 100 * df.loc[alerte, "rupture"].sum() / df["rupture"].sum()
+        lignes.append({"alertes": nom, "part du panel signalée (%)": part_panel,
+                       "ruptures anticipées (%)": anticipees,
+                       "au hasard, même effectif (%)": part_panel,
+                       "gravité couverte (%)": 100 * df.loc[alerte, "gravite"].sum() / df["gravite"].sum(),
+                       "gain sur le hasard (x)": anticipees / part_panel})
+    return pd.DataFrame(lignes).set_index("alertes").round(1)
