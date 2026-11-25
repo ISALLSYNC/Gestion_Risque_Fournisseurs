@@ -70,3 +70,22 @@ def modele_temoin_avec_leurres():
                          ("encodage", OneHotEncoder(handle_unknown="ignore"))])
     modele.named_steps["prep"].transformers.append(("leurres", encodage, LEURRES))
     return modele
+
+
+def equite_par_groupe(y, proba, groupes, seuils=(config.SEUIL_MODERE, config.SEUIL_ELEVE)) -> pd.DataFrame:
+    """Par groupe (ex. taille) : les deux erreurs à comparer, à chaque seuil.
+
+    - taux de fausses alertes : part des fournisseurs SAINS qui reçoivent une alerte (injuste pour le fournisseur) ;
+    - taux de détection (rappel) : part des fournisseurs À RISQUE repérés (protection de l'entreprise).
+    """
+    df = pd.DataFrame({"y": np.asarray(y), "proba": np.asarray(proba), "groupe": np.asarray(groupes)})
+    lignes = []
+    for g, d in df.groupby("groupe", sort=False):
+        ligne = {"groupe": g, "fournisseurs": len(d), "dont à risque": int(d["y"].sum()),
+                 "part à risque (%)": 100 * d["y"].mean()}
+        for s in seuils:
+            alerte = d["proba"] >= s
+            ligne[f"fausses alertes {s:.2f} (%)"] = 100 * (alerte & (d["y"] == 0)).sum() / max((d["y"] == 0).sum(), 1)
+            ligne[f"détection {s:.2f} (%)"] = 100 * (alerte & (d["y"] == 1)).sum() / max((d["y"] == 1).sum(), 1)
+        lignes.append(ligne)
+    return pd.DataFrame(lignes).set_index("groupe").round(1)
