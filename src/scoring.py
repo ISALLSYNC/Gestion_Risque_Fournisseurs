@@ -169,6 +169,7 @@ def scorer(brut: pd.DataFrame, artefact: dict, date_scoring: date | None = None)
         "facteurs_principaux": facteurs,
         "donnees_manquantes": manquantes,
         "version_modele": artefact["fiche"]["version_modele"],
+        "version_parametres": config.VERSION_PARAMETRES,
         "date_scoring": date_scoring.isoformat(),
         "contestable_jusqu_au": (date_scoring + timedelta(days=config.DELAI_CONTESTATION_JOURS)).isoformat(),
     })

@@ -36,6 +36,9 @@ SEUIL_ELEVE = 1 / (1 + RAPPORT_COUT_ACTION_LOURDE)
 
 # Mise en exploitation (section 10). Hypothèses de départ, à valider par la direction des achats.
 VERSION_MODELE = "1.0"
+# Version des paramètres métier (seuils, poids de criticité, délai de contestation, niveaux de sécurité) :
+# à incrémenter à chaque modification de ces paramètres, indépendamment du modèle. Inscrite sur chaque fiche.
+VERSION_PARAMETRES = "P1"
 # Gravité d'un défaut selon la criticité de la catégorie (référentiel) : priorité = probabilité x poids.
 POIDS_CRITICITE = {"Faible": 1, "Moyenne": 2, "Elevee": 3}
 # Délai pendant lequel un fournisseur peut contester son score ; les fiches sont conservées au moins

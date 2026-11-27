@@ -59,6 +59,7 @@ def test_fiche_priorite_niveau_contestation_manquants(contexte):
     eleve = fiches["probabilite"] >= config.SEUIL_ELEVE
     assert (fiches.loc[eleve, "niveau"] == "Élevé").all()
     assert (fiches["contestable_jusqu_au"] == "2026-12-24").all()
+    assert (fiches["version_parametres"] == config.VERSION_PARAMETRES).all()
     ligne = fiches.set_index("fournisseur_id").loc[brut.loc[0, "fournisseur_id"]]
     assert "Santé financière" in ligne["donnees_manquantes"]
 

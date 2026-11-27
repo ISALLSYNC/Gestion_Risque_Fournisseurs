@@ -1,13 +1,18 @@
-pandas
-numpy
-scikit-learn
-matplotlib
-seaborn
-joblib
-jupyter
-ipykernel
-pytest
-pyarrow
-fastapi
-uvicorn
-httpx
+# Versions figées : environnement d'exécution du projet (Python 3.12.10).
+# Indispensable pour recharger le modèle sérialisé (models/model.joblib) et reproduire un score.
+pandas==3.1.1
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+pyarrow==26.0.1
+matplotlib==3.11.2
+seaborn==0.13.2
+jupyter==1.1.1
+ipykernel==7.4.0
+nbconvert==7.17.2
+pytest==9.2.0
+fastapi==0.165.0
+pydantic==2.14.4
+uvicorn==0.54.0
+httpx==0.28.1
