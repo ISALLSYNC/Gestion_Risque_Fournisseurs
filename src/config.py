@@ -42,6 +42,9 @@ POIDS_CRITICITE = {"Faible": 1, "Moyenne": 2, "Elevee": 3}
 # pendant ce délai (à fixer par le client avec son service juridique).
 DELAI_CONTESTATION_JOURS = 30
 NB_FACTEURS = 3  # nombre de facteurs principaux affichés sur la fiche
+# Délai de livraison (12.6) : part des livraisons qui doivent arriver à temps, selon la criticité de la
+# catégorie ; détermine la marge de sécurité ajoutée au délai prédit. Hypothèse à valider par le client.
+NIVEAU_SECURITE_DELAI = {"Elevee": 0.90, "Moyenne": 0.80, "Faible": 0.80}
 
 TEST_SIZE = 0.2
 RANDOM_STATE = 42

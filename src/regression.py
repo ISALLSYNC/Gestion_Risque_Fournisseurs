@@ -71,3 +71,23 @@ def evaluer_regression(y_vrai, y_predit) -> pd.Series:
 def part_a_moins_de(y_vrai, y_predit, jours: float) -> float:
     """Part des fournisseurs dont le délai est prédit à moins de `jours` près."""
     return float(np.mean(np.abs(np.asarray(y_vrai) - np.asarray(y_predit)) <= jours))
+
+
+def predictions_hors_pli(modele, X: pd.DataFrame, y: pd.Series) -> np.ndarray:
+    """Délai prédit pour chaque fournisseur du train par un modèle qui ne l'a pas vu."""
+    from sklearn.model_selection import cross_val_predict
+    return cross_val_predict(modele, X, y, cv=plis_regression())
+
+
+def marge_securite(y_vrai, y_predit, niveau: float) -> float:
+    """Marge (en jours) à ajouter au délai prédit pour qu'une part `niveau` des livraisons arrive à temps.
+
+    Seul le retard compte : la marge est le quantile `niveau` de l'écart (délai réel - délai prédit).
+    À calculer sur le train (prédictions hors pli), jamais sur le test.
+    """
+    return float(np.quantile(np.asarray(y_vrai) - np.asarray(y_predit), niveau))
+
+
+def couverture(y_vrai, y_predit, marge: float) -> float:
+    """Part des livraisons arrivées au plus tard à la date prévue (délai prédit + marge)."""
+    return float(np.mean(np.asarray(y_vrai) <= np.asarray(y_predit) + marge))

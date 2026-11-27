@@ -29,3 +29,13 @@ def test_ridge_bat_la_baseline():
 
 def test_part_a_moins_de():
     assert part_a_moins_de([10, 20, 30], [12, 20, 40], 5) == 2 / 3
+
+
+def test_marge_et_couverture():
+    from src.regression import couverture, marge_securite
+    rng = np.random.default_rng(0)
+    y_predit = np.full(1000, 30.0)
+    y_vrai = y_predit + rng.normal(scale=10, size=1000)
+    marge = marge_securite(y_vrai, y_predit, 0.9)
+    assert 10 < marge < 16  # quantile 90 % d'une loi normale d'écart-type 10 : environ 12,8
+    assert abs(couverture(y_vrai, y_predit, marge) - 0.9) < 0.01
