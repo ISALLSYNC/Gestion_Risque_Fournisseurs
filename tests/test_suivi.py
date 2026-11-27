@@ -24,3 +24,11 @@ def test_derive_visible_par_segment_et_rapport():
     act.loc[act["secteur"] == "A", "x"] += 3
     assert rapport_derive(ref, act, ["x"]).loc["x", "statut"] != "dérive forte"
     assert statut_psi(derive_par_segment(ref, act, "x", "secteur")["A"]) == "dérive forte"
+
+
+def test_changer_part_a_risque():
+    from src.suivi import changer_part_a_risque
+    y = np.array([1] * 20 + [0] * 80)
+    proba = np.linspace(0, 1, 100)
+    y2, p2 = changer_part_a_risque(y, proba, 0.4)
+    assert len(y2) == 100 and abs(y2.mean() - 0.4) < 1e-9 and len(p2) == 100

@@ -61,3 +61,19 @@ def derive_par_segment(reference: pd.DataFrame, actuel: pd.DataFrame, variable: 
     """
     return pd.Series({g: psi(reference.loc[reference[segment] == g, variable], actuel.loc[actuel[segment] == g, variable])
                       for g in sorted(actuel[segment].dropna().unique())}, name=f"PSI {variable}").round(3)
+
+
+def changer_part_a_risque(y, proba, part_cible: float, graine: int = 0) -> tuple[np.ndarray, np.ndarray]:
+    """Rééchantillonne un jeu évalué pour simuler une autre part de fournisseurs à risque.
+
+    Les fournisseurs (et leurs scores) sont tirés avec remise : à modèle identique, seule la part de
+    fournisseurs à risque change. Sert à montrer quelles métriques en dépendent.
+    """
+    y, proba = np.asarray(y), np.asarray(proba)
+    rng = np.random.default_rng(graine)
+    n = len(y)
+    n_pos = int(round(part_cible * n))
+    pos = rng.choice(np.flatnonzero(y == 1), n_pos, replace=True)
+    neg = rng.choice(np.flatnonzero(y == 0), n - n_pos, replace=True)
+    idx = np.concatenate([pos, neg])
+    return y[idx], proba[idx]
