@@ -34,7 +34,7 @@ BLANC = RGBColor(0xFF, 0xFF, 0xFF)
 BLEU_GLACE = RGBColor(0xC9, 0xD6, 0xEA)
 TITRE, CORPS = "Cambria", "Calibri"
 LARGEUR, HAUTEUR = 13.333, 7.5
-N_PRINCIPALES = 25
+N_PRINCIPALES = 26
 
 COMPETENCES = {
     "C1": "Identifier les données", "C2": "Éthique et conformité", "C3": "Préparer les données",
@@ -134,6 +134,8 @@ def pastilles(slide, codes, sombre=False):
 
 COMPTEUR = {"principal": 0, "reserve": 0}
 REPERES = {}   # compétence -> numéros des diapositives principales qui la démontrent
+ETAPES = {}    # étape du plan annoncé (1 à 5) -> numéros des diapositives
+ETAPE = {"courante": None}
 RESERVES = []  # (libellé, position dans le fichier, titre)
 
 
@@ -154,6 +156,8 @@ def diapo(titre, codes, notes):
     for code in codes:
         if code in COMPETENCES:
             REPERES.setdefault(code, []).append(n)
+    if ETAPE["courante"]:
+        ETAPES.setdefault(ETAPE["courante"], []).append(n)
     return _contenu(titre, codes, f"{n} / {N_PRINCIPALES}", notes)
 
 
@@ -240,6 +244,48 @@ s.notes_slide.notes_text_frame.text = (
     "risque pour que la direction des achats concentre sa surveillance là où elle compte, la décision restant humaine.")
 COMPTEUR["principal"] = 1
 
+# ---------------------------------------------------------------- Accroche et plan (étapes remplies à la fin)
+s = diapo("Le point de départ", [],
+          "Commencer par la situation, lentement. Puis : « C'est la question à laquelle j'ai voulu répondre. Voici "
+          "comment. » Présenter les 5 étapes en une phrase chacune. La réponse arrive à la diapositive des impacts : "
+          "7 ruptures sur 10 auraient été signalées à l'avance. Préciser que le scénario est une situation type.")
+forme(s, 0.6, 1.8, 12.1, 1.75, FOND_CARTE)
+texte(s, 0.9, 1.95, 11.5, 1.5, [
+    [("Un lundi matin, un fournisseur de composants électroniques ne livre pas. ", {}),
+     ("La ligne de production s'arrête, des livraisons clients sont manquées.", {})],
+    [("Aurait-on pu le voir venir ?", {"gras": True, "couleur": AMBRE, "taille": 22})]],
+      taille=19, couleur=NUIT, italique=True, police=TITRE, ancre=MSO_ANCHOR.MIDDLE)
+texte(s, 0.6, 3.8, 12.1, 0.4, "Ce que je vais vous montrer", taille=18, couleur=NUIT, gras=True)
+PLAN = [("1", "Comprendre le besoin et les données", "C1 · C2 · C3"),
+        ("2", "Construire et choisir le modèle", "C4 · C5"),
+        ("3", "Mesurer ce qu'il apporte", "C8"),
+        ("4", "Le mettre entre les mains des acheteurs", "C6 · C7"),
+        ("5", "Le faire durer, puis conclure", "C9")]
+CASES_PLAN = []
+for i, (num, etape, comp) in enumerate(PLAN):
+    x = 0.6 + i * 2.46
+    forme(s, x, 4.3, 2.3, 2.45, FOND_CARTE if num != "3" else AMBRE_CLAIR)
+    texte(s, x + 0.18, 4.4, 2.0, 0.6, num, taille=30, couleur=AMBRE, gras=True, police=TITRE)
+    texte(s, x + 0.18, 5.05, 2.0, 0.9, etape, taille=14, couleur=NUIT, gras=True)
+    CASES_PLAN.append(texte(s, x + 0.18, 5.95, 2.0, 0.7, comp, taille=12, couleur=GRIS))
+
+# ---------------------------------------------------------------- Fil conducteur (rempli à la fin)
+s = diapo("Fil conducteur : les 9 compétences du référentiel", ["C1 → C9"],
+          "Annoncer le parcours : la présentation suit le référentiel de C1 à C9. Le repère en haut de chaque "
+          "diapositive indique la compétence démontrée.")
+INTITULES = [("C1", "Identifier un jeu de données pertinent", "besoin métier, sources, gouvernance, référentiel"),
+             ("C2", "Risques éthiques, sociétaux et conformité", "déréférencement, équité, droit de réponse, RGPD"),
+             ("C3", "Préparer les données", "analyse exploratoire, nettoyage, fuites, variables créées"),
+             ("C4", "Choisir un modèle (démarche scientifique)", "baseline, deux familles, métriques, seuil"),
+             ("C5", "Entraîner le modèle", "validation croisée, réglage, robustesse, coût"),
+             ("C6", "Implémenter la solution", "modèle sérialisé, API, fiche"),
+             ("C7", "Architecture cible et contraintes", "batch périodique, SRM, sécurité"),
+             ("C8", "Mesurer la performance et les impacts", "test, impacts métier, équité, délai"),
+             ("C9", "Amélioration continue", "dérive, réentraînement, versioning, MLOps")]
+TABLE_FIL = tableau(s, 0.6, 1.85, 12.1, 4.9, ["Comp.", "Intitulé (énoncé)", "Dans le projet", "Diapositives"],
+                    [0.9, 4.4, 5.2, 1.6], [(c, i, p, "") for c, i, p in INTITULES], taille=14)
+
+ETAPE["courante"] = 1
 # ---------------------------------------------------------------- Besoin
 s = diapo("Le besoin : prioriser la surveillance d'un panel de 5 000 fournisseurs", ["C1"],
           "Partir du métier. Une rupture d'approvisionnement peut arrêter une ligne de production et faire manquer des "
@@ -260,22 +306,6 @@ puces(s, 0.6, 4.1, 12.1, 1.9, [
                          "(audit, double sourcing, garanties)")]])
 mon_choix(s, "un outil d'aide à la décision, où l'acheteur décide", "un outil qui décide seul",
           "un déréférencement a des conséquences trop lourdes pour être automatisé")
-
-# ---------------------------------------------------------------- Fil conducteur (rempli à la fin)
-s = diapo("Fil conducteur : les 9 compétences du référentiel", ["C1 → C9"],
-          "Annoncer le parcours : la présentation suit le référentiel de C1 à C9. Le repère en haut de chaque "
-          "diapositive indique la compétence démontrée.")
-INTITULES = [("C1", "Identifier un jeu de données pertinent", "besoin métier, sources, gouvernance, référentiel"),
-             ("C2", "Risques éthiques, sociétaux et conformité", "déréférencement, équité, droit de réponse, RGPD"),
-             ("C3", "Préparer les données", "analyse exploratoire, nettoyage, fuites, variables créées"),
-             ("C4", "Choisir un modèle (démarche scientifique)", "baseline, deux familles, métriques, seuil"),
-             ("C5", "Entraîner le modèle", "validation croisée, réglage, robustesse, coût"),
-             ("C6", "Implémenter la solution", "modèle sérialisé, API, fiche"),
-             ("C7", "Architecture cible et contraintes", "batch périodique, SRM, sécurité"),
-             ("C8", "Mesurer la performance et les impacts", "test, impacts métier, équité, délai"),
-             ("C9", "Amélioration continue", "dérive, réentraînement, versioning, MLOps")]
-TABLE_FIL = tableau(s, 0.6, 1.85, 12.1, 4.9, ["Comp.", "Intitulé (énoncé)", "Dans le projet", "Diapositives"],
-                    [0.9, 4.4, 5.2, 1.6], [(c, i, p, "") for c, i, p in INTITULES], taille=14)
 
 # ---------------------------------------------------------------- Données
 s = diapo("Des données riches, mais volontairement imparfaites", ["C1"],
@@ -378,6 +408,7 @@ carte(s, 7.6, 1.9, 5.1, 2.35, "Fuite : connue après coup", [
 carte(s, 7.6, 4.45, 5.1, 2.25, "Leurres : sans lien avec le risque", [
     "Couleur du logo (p = 0,54), jour de référencement", "→ exclus ; importance nulle confirmée sur le test"], taille=14)
 
+ETAPE["courante"] = 2
 # ---------------------------------------------------------------- Choix du modèle
 s = diapo("La robustesse avant la performance", ["C4"],
           "Baseline puis deux familles de modèles. Les trois modèles sont à égalité statistique : on choisit sur les "
@@ -420,6 +451,7 @@ carte(s, 8.2, 4.0, 4.5, 1.95, "Élevé : probabilité ≥ 0,50", [
 mon_choix(s, "proposer et justifier les seuils, le client valide le rapport de coût", "fixer seul le seuil",
           "c'est le client qui connaît le coût réel d'une rupture")
 
+ETAPE["courante"] = 3
 # ---------------------------------------------------------------- Résultats sur le test
 s = diapo("Des résultats honnêtes, sur 1 000 fournisseurs jamais vus", ["C4", "C8"],
           "Le test n'a servi à aucun choix ; on l'utilise une fois et on accepte le résultat. Léger recul par rapport à la "
@@ -459,7 +491,8 @@ mon_choix(s, "pas de seuil propre aux grandes entreprises", "baisser leur seuil 
 # ---------------------------------------------------------------- Impacts métier
 s = diapo("7 ruptures sur 10 anticipées, en surveillant un tiers du panel", ["C8"],
           "Vérification après coup avec les ruptures réellement survenues : 157 sur le test. 71 % avaient été signalées "
-          "à l'avance, deux fois plus qu'une surveillance au hasard à effort égal. Anticipées, pas évitées.")
+          "à l'avance, deux fois plus qu'une surveillance au hasard à effort égal. Anticipées, pas évitées. Boucler avec "
+          "l'accroche : « Aurait-on pu le voir venir ? Dans 7 cas sur 10, oui. »")
 chiffre(s, 0.6, 1.9, 3.6, "71 %", "des ruptures réellement survenues signalées à l'avance")
 chiffre(s, 0.6, 3.4, 3.6, "× 2", "par rapport à une surveillance au hasard, à effort égal")
 chiffre(s, 0.6, 4.9, 3.6, "÷ 2", "coût total des erreurs par rapport à la meilleure stratégie sans outil")
@@ -484,6 +517,7 @@ puces(s, 5.8, 4.9, 6.9, 1.1, [
 mon_choix(s, "ajouter une marge de sécurité au délai prédit", "utiliser le délai prédit tel quel",
           "12 jours d'erreur moyenne : seul le retard menace l'approvisionnement")
 
+ETAPE["courante"] = 4
 # ---------------------------------------------------------------- Interface : portefeuille
 s = diapo("Ce que voit l'acheteur : son portefeuille", ["C6"],
           "Maquette de l'écran du SRM, alimentée par le vrai modèle sur les 50 fournisseurs de l'échantillon. Deux files "
@@ -525,6 +559,7 @@ texte(s, 9.55, 4.72, 3.1, 1.15, [[("Démonstration", {"gras": True, "couleur": A
 mon_choix(s, "revue annuelle, batch mensuel, scoring à la demande (contrat, contestation)", "une revue trimestrielle",
           "charge réaliste pour les acheteurs, sans laisser passer une dégradation")
 
+ETAPE["courante"] = 5
 # ---------------------------------------------------------------- Surveiller
 s = diapo("Un modèle vieillit : le surveiller par segment", ["C9"],
           "Crise sectorielle simulée : invisible sur tout le panel (PSI 0,02), évidente dans le secteur (3,11). D'où le "
@@ -604,6 +639,7 @@ puces(s, 6.8, 5.1, 5.9, 1.9, [[B("atelier de validation des hypothèses avec les
                               [B("pilote sur une ou deux catégories avant le déploiement")],
                               [B("suivi dès la mise en service, version 2 préparée")]], taille=14)
 numero(s, f"{COMPTEUR['principal']} / {N_PRINCIPALES}", sombre=True)
+ETAPES[5].append(COMPTEUR["principal"])
 s.notes_slide.notes_text_frame.text = (
     "Les trois messages. Puis l'honnêteté : trois limites, chacune avec sa réponse (détail en réserve). Enfin les "
     "prochaines étapes concrètes pour le client.")
@@ -618,6 +654,7 @@ texte(s, 0.9, 5.3, 11.5, 0.9, [[("Code, notebook, données et modèle : ", {"cou
                                  ("github.com/ISALLSYNC/Gestion_Risque_Fournisseurs", {"couleur": BLANC, "gras": True})]],
       taille=16)
 numero(s, f"{COMPTEUR['principal']} / {N_PRINCIPALES}", sombre=True)
+ETAPES[5].append(COMPTEUR["principal"])
 NOTES_MERCI = s.notes_slide.notes_text_frame
 
 # ================================================================ RÉSERVE (questions)
@@ -782,6 +819,10 @@ for i, (code, contenu) in enumerate([
 
 # ================================================================ Compléments calculés
 assert COMPTEUR["principal"] == N_PRINCIPALES, f"{COMPTEUR['principal']} diapositives principales, {N_PRINCIPALES} annoncées"
+for (num, _, comp), case in zip(PLAN, CASES_PLAN):
+    nums = ETAPES[int(num)]
+    run = case.text_frame.paragraphs[0].runs[0]
+    run.text = f"{comp} · diapos {nums[0]} à {nums[-1]}"
 for i, (code, _, _) in enumerate(INTITULES, start=1):
     cel = TABLE_FIL.cell(i, 3)
     cel.text = ", ".join(map(str, REPERES.get(code, [])))
