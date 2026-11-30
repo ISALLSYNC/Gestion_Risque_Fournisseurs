@@ -245,7 +245,7 @@ s.notes_slide.notes_text_frame.text = (
 COMPTEUR["principal"] = 1
 
 # ---------------------------------------------------------------- Accroche et plan (étapes remplies à la fin)
-s = diapo("Un responsable des achats constate :", [],
+s = diapo("La direction des achats constate :", [],
           "Commencer par la situation, lentement. Puis : « C'est la question à laquelle j'ai voulu répondre. Voici "
           "comment. » Présenter les 5 étapes en une phrase chacune. La réponse arrive à la diapositive des impacts : "
           "7 ruptures sur 10 auraient été signalées à l'avance. Préciser que le scénario est une situation type.")
