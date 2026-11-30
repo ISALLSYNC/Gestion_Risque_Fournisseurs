@@ -54,5 +54,6 @@ pip install -r requirements.txt
 | Lancer les tests | `pytest` |
 | Démarrer l'API de scoring | `uvicorn src.api:app` (documentation sur http://127.0.0.1:8000/docs) |
 | Mettre à jour les liens vers le code | `python scripts/maj_liens_github.py` |
+| Mettre à jour la table des matières | `python scripts/maj_table_des_matieres.py` |
 
 Les paramètres métier (seuils, poids de criticité, délai de contestation…) sont regroupés dans [`src/config.py`](src/config.py) : ce sont des hypothèses à valider par la direction des achats, modifiables sans réentraîner le modèle.
