@@ -205,5 +205,6 @@ def enregistrer_silver(df: pd.DataFrame, ref: pd.DataFrame, version_bronze: str)
 
 
 def load_silver(version_bronze: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Recharge le Silver (fournisseurs et référentiel) rattaché à une version du Bronze."""
     dossier = config.SILVER_DIR / version_bronze
     return pd.read_parquet(dossier / "fournisseurs.parquet"), pd.read_parquet(dossier / "referentiel.parquet")

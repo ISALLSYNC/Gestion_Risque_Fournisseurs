@@ -82,6 +82,7 @@ def separer_train_test(gold: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def enregistrer_gold(train: pd.DataFrame, test: pd.DataFrame, version_bronze: str) -> dict:
+    """Enregistre train et test (Parquet) avec un manifeste : version du Bronze, séparation, variables, exclusions."""
     dossier = config.GOLD_DIR / version_bronze
     dossier.mkdir(parents=True, exist_ok=True)
     train.to_parquet(dossier / "train.parquet", index=False)
@@ -103,5 +104,6 @@ def enregistrer_gold(train: pd.DataFrame, test: pd.DataFrame, version_bronze: st
 
 
 def load_gold(version_bronze: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Recharge le train et le test du Gold rattachés à une version du Bronze."""
     dossier = config.GOLD_DIR / version_bronze
     return pd.read_parquet(dossier / "train.parquet"), pd.read_parquet(dossier / "test.parquet")

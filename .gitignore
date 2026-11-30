@@ -8,7 +8,6 @@ __pycache__/
 data/bronze/
 data/silver/
 data/gold/
-data/processed/*
 !**/.gitkeep
 
 # Versionnés (livrables exigés par l'énoncé) :

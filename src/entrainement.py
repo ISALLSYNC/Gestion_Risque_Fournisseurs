@@ -34,6 +34,7 @@ GRILLES = {
 
 
 def plis(n_plis: int = 5) -> StratifiedKFold:
+    """Découpage de validation croisée stratifié (même part de fournisseurs à risque dans chaque pli), graine fixe."""
     return StratifiedKFold(n_splits=n_plis, shuffle=True, random_state=config.RANDOM_STATE)
 
 

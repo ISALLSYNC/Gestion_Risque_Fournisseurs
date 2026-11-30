@@ -35,6 +35,7 @@ def psi(reference: pd.Series, actuel: pd.Series, n_classes: int = 10) -> float:
 
 
 def statut_psi(valeur: float) -> str:
+    """Traduit un PSI en statut : stable, à surveiller ou dérive forte."""
     if valeur >= SEUIL_PSI_DERIVE:
         return "dérive forte"
     if valeur >= SEUIL_PSI_SURVEILLANCE:

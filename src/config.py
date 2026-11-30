@@ -6,7 +6,6 @@ RAW_DIR = ROOT / "data" / "raw"
 BRONZE_DIR = ROOT / "data" / "bronze"
 SILVER_DIR = ROOT / "data" / "silver"
 GOLD_DIR = ROOT / "data" / "gold"
-PROCESSED_DIR = ROOT / "data" / "processed"
 MODELS_DIR = ROOT / "models"
 
 RAW_FILE = RAW_DIR / "risque_fournisseur_complet.csv"
@@ -25,7 +24,6 @@ SOURCE_ENCODING = "utf-8-sig"  # UTF-8 avec BOM
 SEL_PSEUDONYMISATION = "demo-certification-2026"
 MODEL_FILE = MODELS_DIR / "model.joblib"
 
-TARGET = "risque_defaut"
 
 # Seuils de décision (paramétrables, à valider avec la direction des achats).
 # Règle de coût : seuil = 1 / (1 + k), k = coût d'une rupture subie / coût de l'action engagée à tort.

@@ -35,6 +35,7 @@ def list_versions() -> list[Path]:
 
 
 def read_manifest(version: Path) -> dict:
+    """Lit le manifeste d'une version du Bronze (fichiers, empreintes, date d'ingestion)."""
     return json.loads((version / MANIFEST).read_text(encoding="utf-8"))
 
 

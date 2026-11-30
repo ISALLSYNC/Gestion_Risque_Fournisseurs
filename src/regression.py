@@ -22,6 +22,7 @@ ALPHAS = [0.1, 1.0, 10.0, 100.0]  # force de la régularisation de Ridge (grand 
 
 
 def plis_regression(n_plis: int = 5) -> KFold:
+    """Découpage de validation croisée pour la régression (5 plis mélangés, graine fixe)."""
     return KFold(n_splits=n_plis, shuffle=True, random_state=config.RANDOM_STATE)
 
 

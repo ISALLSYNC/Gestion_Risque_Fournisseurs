@@ -1,14 +1,14 @@
 variable,type_annonce,description,plage_annoncee,famille,role
 fournisseur_id,texte,Identifiant unique du fournisseur,ex. FOU-000001,Identification,Identifiant : exclu
-date_referencement,date,Date de référencement au panel (formats mêlés),"formats mêlés (AAAA-MM-JJ, JJ/MM/AAAA, JJ mois AAAA)",Identification,À parser ; usage indirect
-jour_referencement,catégoriel,Jour de semaine du référencement,"vendredi, mercredi, dimanche, lundi, mardi, samedi, jeudi",Identification,Leurre présumé : exclu si l'EDA confirme
+date_referencement,date,Date de référencement au panel (formats mêlés),"formats mêlés (AAAA-MM-JJ, JJ/MM/AAAA, JJ mois AAAA)",Identification,"Exclue (aucun lien avec le risque, redondante avec l'ancienneté) ; sert au contrôle des dates"
+jour_referencement,catégoriel,Jour de semaine du référencement,"vendredi, mercredi, dimanche, lundi, mardi, samedi, jeudi",Identification,Leurre confirmé : exclu ; sert au contrôle de cohérence des dates
 categorie_achat,catégoriel,Catégorie d'achat (référentiel annexe),"Maintenance / services, Fournitures de bureau, Equipements industriels, Transport / logistique, Sous-traitance production, Emballages, Prestations IT, Composants electroniques, Matieres premieres",Profil,Explicative ; clé de jointure avec le référentiel
-pays_siege,catégoriel,Pays du siège (France/UE/Hors-UE),"UE, France, Hors-UE",Profil,Explicative
-taille_fournisseur,catégoriel,Taille du fournisseur (TPE/PME/ETI/GE),"TPE, PME, ETI, GE",Profil,Explicative sensible : contrôle d'équité
+pays_siege,catégoriel,Pays du siège (France/UE/Hors-UE),"UE, France, Hors-UE",Profil,Exclue : remplacée par localisation (avec region_siege)
+taille_fournisseur,catégoriel,Taille du fournisseur (TPE/PME/ETI/GE),"TPE, PME, ETI, GE",Profil,"Explicative sensible : conservée, contrôle d'équité (importance nulle, pas de pénalité selon la taille)"
 certifie_iso,catégoriel,Fournisseur certifié ISO (Oui/Non),"Oui, Non",Profil,Explicative
 sante_financiere_note,décimal,Score de santé financière /100 (type solvabilité),0.0 – 100.0,Santé financière,Explicative
-chiffre_affaires_keur,décimal,Chiffre d'affaires du fournisseur (k€),592.5 – 500000.0,Santé financière,Explicative
-dependance_ca_pct,décimal,"Indice de dépendance commerciale au donneur d'ordre /100 (estimé, déclaratif)",0.0 – 100.0,Relation commerciale,Explicative
+chiffre_affaires_keur,décimal,Chiffre d'affaires du fournisseur (k€),592.5 – 500000.0,Santé financière,Explicative ; valeur plafonnée signalée par un indicateur
+dependance_ca_pct,décimal,"Indice de dépendance commerciale au donneur d'ordre /100 (estimé, déclaratif)",0.0 – 100.0,Relation commerciale,"Exclue : déclarative, remplacée par ratio_volume_ca (calculé)"
 anciennete_relation_ans,décimal,"Ancienneté de la relation commerciale (années, depuis le référencement au panel)",0.0 – 7.2,Relation commerciale,Explicative
 retards_livraison_passes_pct,décimal,Part des livraisons passées en retard (%),0.0 – 76.1,Performance,Explicative
 taux_defaut_qualite_pct,décimal,Taux de défauts qualité constatés (%),0.0 – 29.6,Performance,Explicative
@@ -16,13 +16,13 @@ nb_litiges_12m,entier,Nombre de litiges commerciaux sur 12 mois,0 – 12,Perform
 note_audit_fournisseur,décimal,Note d'audit fournisseur /100,0.0 – 100.0,Performance,Explicative
 capacite_production,décimal,Indice de capacité de production /100,0.0 – 100.0,Performance,Explicative
 nb_commandes_12m,entier,Nombre de commandes passées sur 12 mois,2 – 721,Relation commerciale,Explicative
-volume_annuel_keur,décimal,"Volume annuel d'achat avec le fournisseur (k€, <= CA)",22.7 – 50000.0,Relation commerciale,Explicative
+volume_annuel_keur,décimal,"Volume annuel d'achat avec le fournisseur (k€, <= CA)",22.7 – 50000.0,Relation commerciale,Explicative ; valeur plafonnée signalée par un indicateur ; sert au ratio volume / CA
 delai_paiement_convenu_jours,entier,Délai de paiement convenu (jours),15 – 95,Relation commerciale,Explicative
-couleur_logo,catégoriel,Couleur dominante du logo du fournisseur,"Rouge, Orange, Bleu, Vert, Noir, Gris",Contexte interne,Leurre présumé : exclu si l'EDA confirme
-code_acheteur,catégoriel,Code de l'acheteur en charge du fournisseur,"ACH-03, ACH-05, ACH-06, ACH-01, ACH-04, ACH-02",Contexte interne,"Donnée personnelle : pseudonymisée, exclue si l'EDA confirme"
-region_siege,catégoriel,Région du siège du fournisseur,"Auvergne-Rhone-Alpes, Hauts-de-France, Nouvelle-Aquitaine, Occitanie, Grand Est, Bretagne, Ile-de-France",Profil,Explicative ; traitement des manquants en section 7
+couleur_logo,catégoriel,Couleur dominante du logo du fournisseur,"Rouge, Orange, Bleu, Vert, Noir, Gris",Contexte interne,Leurre confirmé : exclu
+code_acheteur,catégoriel,Code de l'acheteur en charge du fournisseur,"ACH-03, ACH-05, ACH-06, ACH-01, ACH-04, ACH-02",Contexte interne,Donnée personnelle : pseudonymisée puis exclue
+region_siege,catégoriel,Région du siège du fournisseur,"Auvergne-Rhone-Alpes, Hauts-de-France, Nouvelle-Aquitaine, Occitanie, Grand Est, Bretagne, Ile-de-France",Profil,Exclue : remplacée par localisation (avec pays_siege)
 commentaire_acheteur,texte libre,Note libre de l'acheteur à la revue de panel,champ libre (souvent vide),Contexte interne,Texte libre : exclu
-mise_en_defaut_effective,décimal,Montant / gravité de la défaillance constatée a posteriori,0.0 – 289.6,Constaté après coup,Fuite : exclue
-incident_rupture_constate,entier,Rupture d'approvisionnement constatée sur la période suivante,0 – 1,Constaté après coup,Fuite : exclue
+mise_en_defaut_effective,décimal,Montant / gravité de la défaillance constatée a posteriori,0.0 – 289.6,Constaté après coup,Fuite : exclue du modèle ; utilisée seulement pour évaluer
+incident_rupture_constate,entier,Rupture d'approvisionnement constatée sur la période suivante,0 – 1,Constaté après coup,Fuite : exclue du modèle ; utilisée seulement pour évaluer
 delai_livraison_moyen_jours,numérique (cible régr.),Délai de livraison moyen attendu (jours),1 – 120,Cible,Cible secondaire (régression) : jamais explicative
 risque_defaut,binaire,Fournisseur en risque de défaut / rupture (1) ou non (0),"{0, 1}",Cible,Cible principale (classification)
