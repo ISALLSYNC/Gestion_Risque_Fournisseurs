@@ -9,7 +9,7 @@ L'outil estime, pour chaque fournisseur d'un panel, la probabilité d'un risque 
 | Livrable | Emplacement |
 |---|---|
 | Notebook exécuté (texte, code, résultats, journal de bord) | [`notebooks/00_projet_IA_gestion_risque_fournisseur.ipynb`](notebooks/00_projet_IA_gestion_risque_fournisseur.ipynb) |
-| Jeux de données utilisés | [`data/raw/`](data/raw) (sources fournies) ; Bronze, Silver et Gold régénérés par le notebook |
+| Jeux de données utilisés | [`data/raw/`](data/raw) (sources fournies) ; [`data/gold/`](data/gold) (train et test utilisés par le modèle, avec leur manifeste) ; Bronze et Silver régénérés par le notebook |
 | Modèle sérialisé | [`models/model.joblib`](models/model.joblib) (régression logistique, version 1.0, avec sa fiche d'identité) |
 | Support de présentation | *(ajouté au rendu)* |
 
@@ -27,7 +27,7 @@ L'outil estime, pour chaque fournisseur d'un panel, la probabilité d'un risque 
 │   ├── raw/        sources fournies (CSV)
 │   ├── bronze/     copies datées des sources + empreintes SHA-256 (régénérées)
 │   ├── silver/     données nettoyées, Parquet (régénérées)
-│   └── gold/       train / test prêts pour le modèle, Parquet (régénérés)
+│   └── gold/       train / test utilisés par le modèle, Parquet + manifeste (versionnés)
 ├── docs/           dictionnaire des données, schémas
 ├── models/         modèle sérialisé
 ├── notebooks/      notebook livrable

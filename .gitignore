@@ -4,14 +4,14 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
-# Couches de données régénérées par le notebook (Bronze, Silver, Gold)
+# Couches de données régénérées par le notebook (Bronze, Silver)
 data/bronze/
 data/silver/
-data/gold/
 !**/.gitkeep
 
 # Versionnés (livrables exigés par l'énoncé) :
 #   data/raw/  -> jeux de données sources
+#   data/gold/ -> train / test effectivement utilisés par le modèle (+ manifeste)
 #   models/    -> modèle sérialisé
 
 # Énoncé : document de l'école, non diffusé publiquement

@@ -1,0 +1,56 @@
+{
+  "version_bronze_source": "20261123_113014",
+  "date_construction": "2026-11-30T15:40:05",
+  "separation": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratification": "risque_defaut"
+  },
+  "train": {
+    "lignes": 4000,
+    "part_a_risque": 0.24
+  },
+  "test": {
+    "lignes": 1000,
+    "part_a_risque": 0.24
+  },
+  "variables_numeriques": [
+    "sante_financiere_note",
+    "note_audit_fournisseur",
+    "capacite_production",
+    "retards_livraison_passes_pct",
+    "taux_defaut_qualite_pct",
+    "nb_litiges_12m",
+    "anciennete_relation_ans",
+    "delai_paiement_convenu_jours",
+    "chiffre_affaires_keur",
+    "volume_annuel_keur",
+    "nb_commandes_12m",
+    "ratio_volume_ca",
+    "ecart_defaut_ref",
+    "fragilite_dependance",
+    "chiffre_affaires_keur_plafonne",
+    "volume_annuel_keur_plafonne"
+  ],
+  "variables_categorielles": [
+    "certifie_iso",
+    "taille_fournisseur",
+    "categorie_achat",
+    "localisation"
+  ],
+  "cibles": {
+    "classification": "risque_defaut",
+    "regression": "delai_livraison_moyen_jours"
+  },
+  "exclusions": {
+    "mise_en_defaut_effective": "fuite (constatée a posteriori)",
+    "incident_rupture_constate": "fuite (constatée sur la période suivante)",
+    "couleur_logo": "leurre",
+    "jour_referencement": "leurre",
+    "code_acheteur": "donnée personnelle, portefeuille (facteur de confusion)",
+    "dependance_ca_pct": "déclarative, remplacée par ratio_volume_ca",
+    "pays_siege": "remplacée par localisation",
+    "region_siege": "remplacée par localisation",
+    "date_referencement": "aucun lien avec le risque, redondante avec l'ancienneté"
+  }
+}
