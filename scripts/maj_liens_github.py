@@ -33,6 +33,7 @@ FICHIERS = {
     "docs/dictionnaire_donnees.csv": f"{DEPOT}/blob/{BRANCHE}/docs/dictionnaire_donnees.csv",
     "models/model.joblib": f"{DEPOT}/blob/{BRANCHE}/models/model.joblib",
     "docs/schema_architecture_cible.py": f"{DEPOT}/blob/{BRANCHE}/docs/schema_architecture_cible.py",
+    "presentation/maquette/construire_maquette.py": f"{DEPOT}/blob/{BRANCHE}/presentation/maquette/construire_maquette.py",
 }
 # Classes de bibliothèques dont la documentation ne suit pas un modèle d'adresse commun
 DOCS_PRECIS = {"fastapi.testclient.TestClient": "https://fastapi.tiangolo.com/tutorial/testing/"}
