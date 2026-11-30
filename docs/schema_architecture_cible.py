@@ -69,7 +69,7 @@ fleche((6.1, 3.65), (6.1, 3.3))
 bandeau(8.4, "Service de scoring", "#1e4fa3")
 box(8.45, 5.9, 3.6, 2.05, "Batch mensuel", ["tout le panel (≈ 5 000 en ~1 s)", "alerte si changement", "  de niveau"],
     "#dbeafe", "#3b6fd4")
-box(8.45, 3.55, 3.6, 1.95, "Modèle sérialisé", ["model.joblib, version 1.0", "fiche d'identité", "seuils et poids : config"],
+box(8.45, 3.55, 3.6, 1.95, "Modèle sérialisé", ["model.joblib, version 1.0", "paramètres P1 (config)", "registre cible : MLflow", "  (champion / challenger)"],
     "#eef2ff", "#3b6fd4")
 box(8.45, 1.0, 3.6, 2.15, "API à la demande", ["POST /score", "nouveau fournisseur, contrat,", "  contestation, signal",
                                                "  avant-coureur"], "#dbeafe", "#3b6fd4")
