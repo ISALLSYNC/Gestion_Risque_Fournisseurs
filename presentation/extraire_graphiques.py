@@ -28,6 +28,9 @@ GRAPHIQUES = {
     "s125": "ruptures_anticipees.png",
     "s126b": "delai_predit_reel.png",
     "s132": "derive_secteurs.png",
+    "expl_num": "eda_numeriques.png",
+    "expl_cat": "eda_categorielles.png",
+    "s94_graphe": "homogeneite_groupes.png",
 }
 SCHEMAS = ["schema_mise_en_place.png", "schema_architecture_cible.png"]
 
