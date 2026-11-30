@@ -34,7 +34,7 @@ BLANC = RGBColor(0xFF, 0xFF, 0xFF)
 BLEU_GLACE = RGBColor(0xC9, 0xD6, 0xEA)
 TITRE, CORPS = "Cambria", "Calibri"
 LARGEUR, HAUTEUR = 13.333, 7.5
-N_PRINCIPALES = 24
+N_PRINCIPALES = 25
 
 COMPETENCES = {
     "C1": "Identifier les données", "C2": "Éthique et conformité", "C3": "Préparer les données",
@@ -484,25 +484,29 @@ puces(s, 5.8, 4.9, 6.9, 1.1, [
 mon_choix(s, "ajouter une marge de sécurité au délai prédit", "utiliser le délai prédit tel quel",
           "12 jours d'erreur moyenne : seul le retard menace l'approvisionnement")
 
-# ---------------------------------------------------------------- Implémentation
-s = diapo("De la donnée brute à la fiche de l'acheteur", ["C6"],
-          "Le modèle sérialisé contient le pipeline complet et sa fiche d'identité. Le scoring rejoue la même chaîne "
-          "Silver → Gold : vérifié identique. L'API refuse une donnée inexploitable (422). Exemple réel : FOU-001840.")
-forme(s, 0.6, 1.85, 6.2, 4.1, FOND_CARTE)
-texte(s, 0.85, 2.0, 5.8, 0.4, "Fiche de scoring · FOU-001840", taille=17, couleur=NUIT, gras=True)
-for i, (k, v) in enumerate([("Probabilité", "0,60"), ("Niveau", "Élevé"), ("Criticité", "Moyenne (Prestations IT)"),
-                            ("Priorité", "1,20"), ("Facteurs", "fragilité × dépendance ; capacité ; santé financière"),
-                            ("Données manquantes", "retards de livraison"), ("Versions", "modèle 1.0 · paramètres P1"),
-                            ("Contestable", "30 jours")]):
-    texte(s, 0.85, 2.45 + i * 0.43, 2.1, 0.4, k, taille=13, couleur=GRIS, gras=True)
-    texte(s, 3.0, 2.45 + i * 0.43, 3.7, 0.4, v, taille=13, couleur=AMBRE if k == "Niveau" else ENCRE, gras=k == "Niveau")
-puces(s, 7.2, 1.95, 5.6, 4.8, [
-    [G("Modèle sérialisé : "), N("pipeline complet, 11 Ko, fiche d'identité")],
-    [G("Même chaîne en production : "), N("données brutes → Silver → Gold, vérifiée identique")],
-    [G("API : "), N("POST /score et GET /sante ; refus motivé (422) d'une donnée inexploitable")],
-    [G("Fiche : "), N("triée par niveau puis par priorité (probabilité × criticité)")]], taille=15)
+# ---------------------------------------------------------------- Interface : portefeuille
+s = diapo("Ce que voit l'acheteur : son portefeuille", ["C6"],
+          "Maquette de l'écran du SRM, alimentée par le vrai modèle sur les 50 fournisseurs de l'échantillon. Deux files "
+          "de travail : actions lourdes et surveillance, triées par priorité. Les données manquantes sont signalées. "
+          "Démonstration possible en direct : ouvrir presentation/maquette/interface_acheteur.html dans le navigateur et "
+          "cliquer sur un fournisseur.")
+image(s, "maquette_portefeuille.png", 0.5, 1.75, 12.3, 4.25)
 mon_choix(s, "une file de travail par niveau, puis par priorité", "un classement global par priorité",
           "un fournisseur à 0,88 ne doit pas passer derrière un fournisseur à 0,32")
+
+# ---------------------------------------------------------------- Interface : fiche
+s = diapo("La fiche fournisseur : comprendre, agir, répondre", ["C6", "C2"],
+          "La fiche réelle de FOU-001840 : probabilité et niveau, facteurs du score, donnée manquante avec la demande au "
+          "fournisseur, délai avec marge de sécurité, actions possibles, retour de l'acheteur, versions et date limite de "
+          "contestation. Derrière : le modèle sérialisé, la même chaîne Silver → Gold, et l'API qui refuse une donnée "
+          "inexploitable (422).")
+image(s, "maquette_fiche.png", 0.5, 1.75, 8.3, 5.1)
+puces(s, 9.05, 1.85, 3.75, 5.0, [
+    [G("Comprendre : "), N("facteurs du score, données manquantes")],
+    [G("Agir : "), N("actions selon le niveau, délai avec marge")],
+    [G("Répondre : "), N("retour de l'acheteur, contestation du fournisseur")],
+    [G("Tracer : "), N("versions du modèle et des paramètres, date")],
+    [G("Derrière : "), N("modèle sérialisé, API /score, même chaîne Silver → Gold")]], taille=14)
 
 # ---------------------------------------------------------------- Architecture
 s = diapo("Une architecture intégrée au SRM", ["C7"],
