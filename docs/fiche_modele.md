@@ -83,4 +83,4 @@ Chaque score se décompose exactement en contributions des variables (régressio
 
 ## Reproductibilité
 
-Python 3.12 (`.python-version`) ; dépendances figées (`requirements.txt`, `pyproject.toml`) ; graine unique 42 (`src/config.py`) ; données sources versionnées avec empreintes SHA-256 ; jeux d'entraînement et de test livrés (`data/gold/`) ; 45 tests automatiques (`pytest`).
+Python 3.12 (`.python-version`) ; dépendances figées (`requirements.txt`, `pyproject.toml`) ; graine unique 42 (`src/config.py`) ; données sources versionnées avec empreintes SHA-256 ; jeux d'entraînement et de test livrés (`data/gold/`) ; 45 tests automatiques (`pytest`), lancés à chaque modification par l'intégration continue ; conteneur Docker du service (`Dockerfile`), qui redonne exactement les scores du notebook.

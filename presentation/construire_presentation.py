@@ -539,7 +539,7 @@ puces(s, 9.05, 1.85, 3.75, 5.0, [
     [G("Agir : "), N("actions selon le niveau, délai avec marge")],
     [G("Répondre : "), N("retour de l'acheteur, contestation du fournisseur")],
     [G("Tracer : "), N("versions du modèle et des paramètres, date")],
-    [G("Derrière : "), N("modèle sérialisé, API /v1/score avec un contrat d'interface, même chaîne Silver → Gold")]], taille=14)
+    [G("Derrière : "), N("modèle sérialisé, API /v1/score avec un contrat d'interface, conteneur Docker, même chaîne Silver → Gold")]], taille=14)
 
 # ---------------------------------------------------------------- Architecture
 s = diapo("Une architecture intégrée au SRM", ["C7"],
@@ -734,6 +734,23 @@ tableau(s, 0.6, 1.85, 12.1, 4.3, ["Élément", "Règle"], [2.8, 9.3], [
     ("Version", "/v1 : un changement de contrat crée une version 2 sans casser l'intégration")], taille=14)
 texte(s, 0.6, 6.3, 12.1, 0.5, "Exemple de refus : « champ interdit : risque_defaut (cible du modèle, connue après coup) »",
       taille=14, couleur=GRIS, italique=True)
+
+s = reserve("Du notebook à l'outil : le packaging", ["C6", "C9"],
+            "Un modèle dans un notebook n'est pas encore un outil. Six éléments, tous réalisés et testés. Preuves : la CI "
+            "réussit sur une machine Linux vierge ; le conteneur redonne exactement les scores du notebook. Reste hors "
+            "périmètre : le déploiement continu sur l'infrastructure du client.")
+for i, (t, c) in enumerate([
+        ("Contrat d'interface", "ce que l'API accepte et renvoie ; refus motivé (422) hors contrat"),
+        ("Commande batch", "risque-batch : fiches du panel et alertes, chaque mois"),
+        ("Paquet installable", "pyproject.toml, version 1.0.0, Python 3.12 figé"),
+        ("Conteneur Docker", "le service identique sur tout serveur ; mêmes scores que le notebook"),
+        ("Intégration continue", "45 tests à chaque push, sur une machine vierge : vert"),
+        ("Documentation", "fiche du modèle, guide de l'acheteur, documentation de l'API")]):
+    carte(s, 0.6 + (i % 3) * 4.1, 1.9 + (i // 3) * 2.2, 3.85, 1.95, t, c, taille=15,
+          fond=AMBRE_CLAIR if t in ("Conteneur Docker", "Intégration continue") else FOND_CARTE,
+          couleur_titre=AMBRE if t in ("Conteneur Docker", "Intégration continue") else NUIT)
+texte(s, 0.6, 6.4, 12.1, 0.45, "Reproductible : données versionnées, dépendances et Python figés, graine unique, paramètres "
+      "centralisés. Hors périmètre : le déploiement continu (infrastructure du client).", taille=13, couleur=GRIS, italique=True)
 
 s = reserve("Accès et sécurité : le moindre privilège", ["C7", "C2"],
             "Chacun ne voit que ce dont il a besoin. Une étiquette « risque élevé » qui circule peut nuire au fournisseur.")

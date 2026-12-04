@@ -37,6 +37,9 @@ FICHIERS = {
     "docs/fiche_modele.md": f"{DEPOT}/blob/{BRANCHE}/docs/fiche_modele.md",
     "docs/guide_acheteur.md": f"{DEPOT}/blob/{BRANCHE}/docs/guide_acheteur.md",
     "pyproject.toml": f"{DEPOT}/blob/{BRANCHE}/pyproject.toml",
+    "Dockerfile": f"{DEPOT}/blob/{BRANCHE}/Dockerfile",
+    ".github/workflows/tests.yml": f"{DEPOT}/blob/{BRANCHE}/.github/workflows/tests.yml",
+    ".python-version": f"{DEPOT}/blob/{BRANCHE}/.python-version",
     "requirements.txt": f"{DEPOT}/blob/{BRANCHE}/requirements.txt",
     "README.md": f"{DEPOT}/blob/{BRANCHE}/README.md",
 }
