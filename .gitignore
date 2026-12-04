@@ -16,3 +16,7 @@ data/silver/
 
 # Énoncé : document de l'école, non diffusé publiquement
 docs/Enonce*.pdf
+
+# Paquet installé en mode éditable et sorties du scoring batch
+*.egg-info/
+resultats/

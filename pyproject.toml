@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gestion-risque-fournisseur"
+version = "1.0.0"
+description = "Aide à la décision : scoring du risque de défaut des fournisseurs (certification IA, cas d'usage 09)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "Ismael SALL" }]
+# Dépendances du code exécuté en production (scoring, API, batch). Versions exactes : requirements.txt
+dependencies = [
+    "pandas==3.1.1",
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "scikit-learn==1.9.1",
+    "joblib==1.6.0",
+    "pyarrow==26.0.1",
+    "fastapi==0.165.0",
+    "pydantic==2.14.4",
+    "uvicorn==0.54.0",
+]
+
+[project.optional-dependencies]
+# Notebook, graphiques et tests
+dev = [
+    "matplotlib==3.11.2",
+    "seaborn==0.13.2",
+    "jupyter==1.1.1",
+    "ipykernel==7.4.0",
+    "nbconvert==7.17.2",
+    "pytest==9.2.0",
+    "httpx==0.28.1",
+]
+
+[project.scripts]
+risque-batch = "src.batch:main"
+
+[tool.setuptools]
+packages = ["src"]
