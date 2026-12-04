@@ -1,5 +1,7 @@
 # Gestion du risque fournisseur : aide à la décision par apprentissage automatique
 
+[![tests](https://github.com/ISALLSYNC/Gestion_Risque_Fournisseurs/actions/workflows/tests.yml/badge.svg)](https://github.com/ISALLSYNC/Gestion_Risque_Fournisseurs/actions/workflows/tests.yml)
+
 Projet de certification **« Concevoir et implémenter une solution d'intelligence artificielle »** (cas d'usage 09 : défaut / risque fournisseur).
 
 L'outil estime, pour chaque fournisseur d'un panel, la probabilité d'un risque de défaut, et la traduit en une **fiche** pour l'acheteur : niveau de risque (Faible, Modéré, Élevé), priorité selon la criticité de la catégorie d'achat, principaux facteurs, données manquantes, versions et date limite de contestation. **La décision reste à l'acheteur.**
@@ -59,7 +61,7 @@ pip install -e .
 | Objectif | Commande |
 |---|---|
 | Exécuter tout le notebook | `jupyter nbconvert --to notebook --execute --inplace notebooks/00_projet_IA_gestion_risque_fournisseur.ipynb` |
-| Lancer les tests | `pytest` |
+| Lancer les tests | `pytest` (lancés aussi automatiquement à chaque push : intégration continue, `.github/workflows/tests.yml`) |
 | Scoring batch du panel (fiches et alertes) | `risque-batch extraction.csv --sortie resultats/ [--precedent resultats/fiches_<date>.csv]` |
 | Démarrer l'API de scoring (contrat v1 : `GET /v1/sante`, `POST /v1/score`) | `uvicorn src.api:app` (documentation sur http://127.0.0.1:8000/docs) |
 | Mettre à jour les liens vers le code | `python scripts/maj_liens_github.py` |
