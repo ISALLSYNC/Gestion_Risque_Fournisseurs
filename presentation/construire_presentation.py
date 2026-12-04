@@ -609,7 +609,7 @@ for i, (v, l) in enumerate([("48", "décisions tracées dans le journal de bord"
     chiffre(s, 0.6 + i * 3.1, 1.95, 2.9, v, l)
 for i, (t, c) in enumerate([("Reproductible", "données sources et empreintes SHA-256, graine fixe, environnement figé"),
                             ("Versionné", "historique git ; dépôt public au rendu ; modèle 1.0, paramètres P1"),
-                            ("Honnête", "test utilisé une seule fois ; 10 limites reconnues, chacune avec sa réponse")]):
+                            ("Honnête", "test utilisé une seule fois ; 12 limites reconnues, chacune avec sa réponse")]):
     carte(s, 0.6 + i * 4.1, 3.75, 3.85, 1.75, t, c, taille=14)
 texte(s, 0.6, 5.8, 12.1, 0.9, [[G("Conformité : "), N("toutes les exigences de l'énoncé, de C1 à C9, sont couvertes "
                                                        "(tableau de conformité du notebook, réserve)")]], taille=15)
@@ -798,16 +798,32 @@ tableau(s, 0.6, 1.85, 12.1, 4.95, ["Mon choix", "Alternative écartée", "Pourqu
     ("Marge de sécurité sur le délai", "délai prédit tel quel", "seul le retard menace"),
     ("Sondages acheteurs et fournisseurs", "indicateurs chiffrés seuls", "adhésion et équité perçue")], taille=12)
 
-s = reserve("Les dix limites identifiées", ["C8", "C9"],
+s = reserve("Biais, dérives, confidentialité et garde-fous", ["C2", "C9"],
+            "Pour la question « quels sont vos garde-fous ? ». Chaque risque a une réponse dans le projet (notebook, 14.4). "
+            "Le garde-fou principal reste la décision humaine.")
+tableau(s, 0.6, 1.85, 12.1, 4.55, ["Risque", "Réponse dans le projet"], [3.0, 9.1], [
+    ("Biais de taille", "équité mesurée sur les résultats ; pas de seuil par taille ; GE critiques examinées"),
+    ("Biais d'automatisation", "facteurs affichés, « vous décidez », aucune action automatique, retour motivé"),
+    ("Données historiques", "origine de la cible à documenter avec le client ; équité suivie en production"),
+    ("Fuite de données", "variables connues après coup exclues, et refusées par l'API"),
+    ("Dérive", "suivi mensuel par segment ; mesure réelle à un an ; déclencheurs chiffrés"),
+    ("Confidentialité", "pseudonymisation, minimisation, accès par portefeuille, HTTPS"),
+    ("Décision contestée", "facteurs, délai de contestation, archive, versions"),
+    ("Mauvais modèle en service", "test unique, modèle en ombre, validation achats, retour arrière")], taille=13)
+texte(s, 0.6, 6.45, 12.1, 0.4, "Garde-fou principal : l'outil hiérarchise et explique ; l'acheteur décide.",
+      taille=14, couleur=NUIT, italique=True)
+
+s = reserve("Les douze limites identifiées", ["C8", "C9"],
             "Chaque limite a son traitement actuel et une recommandation (notebook, 14.3).")
 limites = ["1. Risque géographique : pas de pays exact", "2. Valeurs plafonnées, aux bornes ou très étalées",
            "3. Détection plus faible des grandes entreprises", "4. Validation non temporelle (une seule période)",
            "5. Données manquantes fréquentes", "6. Les explications sont des associations, pas des causes",
            "7. Hypothèses métier à valider par le client", "8. Dépendance à une source externe (solvabilité)",
-           "9. Mise en exploitation à l'état d'esquisse", "10. Délai de livraison : précision limitée"]
+           "9. Mise en exploitation à l'état d'esquisse", "10. Délai de livraison : précision limitée",
+           "11. Biais d'automatisation", "12. Biais possible des données historiques"]
 for col in range(2):
-    texte(s, 0.6 + col * 6.2, 1.95, 5.9, 4.8, [[N(l)] for l in limites[col * 5:(col + 1) * 5]], taille=18,
-          espace_apres=14)
+    texte(s, 0.6 + col * 6.2, 1.95, 5.9, 4.8, [[N(l)] for l in limites[col * 6:(col + 1) * 6]], taille=17,
+          espace_apres=12)
 
 s = reserve("Les sept recommandations", ["C8", "C9"],
             "Prochaines étapes pour le client, chacune reliée à une limite (notebook, 14.2).")
