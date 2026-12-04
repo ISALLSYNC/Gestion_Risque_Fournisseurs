@@ -34,7 +34,7 @@ BLANC = RGBColor(0xFF, 0xFF, 0xFF)
 BLEU_GLACE = RGBColor(0xC9, 0xD6, 0xEA)
 TITRE, CORPS = "Cambria", "Calibri"
 LARGEUR, HAUTEUR = 13.333, 7.5
-N_PRINCIPALES = 26
+N_PRINCIPALES = 27
 
 COMPETENCES = {
     "C1": "Identifier les données", "C2": "Éthique et conformité", "C3": "Préparer les données",
@@ -558,6 +558,19 @@ texte(s, 9.55, 4.72, 3.1, 1.15, [[("Démonstration", {"gras": True, "couleur": A
 mon_choix(s, "revue annuelle, batch mensuel, scoring à la demande (contrat, contestation)", "une revue trimestrielle",
           "charge réaliste pour les acheteurs, sans laisser passer une dégradation")
 
+# ---------------------------------------------------------------- Livrer
+s = diapo("Livrer sans risque : la production reste une décision humaine", ["C6", "C7"],
+          "Le modèle est empaqueté : contrat d'API, commande batch, paquet, conteneur, documentation. Tout ce qui précède la "
+          "mise en production est automatique : à chaque push, 45 tests sur une machine vierge ; si c'est vert, l'image "
+          "Docker est construite et publiée, étiquetée version et commit. La mise en production ne l'est pas : un nouveau "
+          "modèle change les fiches des acheteurs ; elle passe par le staging en ombre et la validation de la direction "
+          "des achats. Retour arrière : redéployer l'image précédente par son étiquette. Détail du packaging : réserve.")
+image(s, "schema_livraison.png", 0.5, 1.75, 12.3, 3.8)
+texte(s, 0.6, 5.55, 12.1, 0.45, [[G("Empaqueté : "), N("contrat d'API v1 · commande batch · paquet 1.0.0 · conteneur "
+                                                       "Docker (mêmes scores que le notebook) · documentation")]], taille=14)
+mon_choix(s, "livraison continue", "déploiement continu (mise en service automatique)",
+          "un nouveau modèle change les fiches des acheteurs : sa mise en service est une décision métier")
+
 ETAPE["courante"] = 5
 # ---------------------------------------------------------------- Surveiller
 s = diapo("Un modèle vieillit : le surveiller par segment", ["C9"],
@@ -604,11 +617,11 @@ s = diapo("Une démarche traçable et vérifiable", ["C1 → C9"],
           "La méthode compte autant que le modèle. Chaque décision est tracée dans le journal de bord (constat, décision, "
           "justification). Le code est testé automatiquement, versionné dans git, et chaque fonction est reliée à son code. "
           "Tout est reproductible : données avec empreintes, versions figées, test utilisé une seule fois.")
-for i, (v, l) in enumerate([("48", "décisions tracées dans le journal de bord"), ("42", "tests automatiques du code"),
+for i, (v, l) in enumerate([("54", "décisions tracées dans le journal de bord"), ("45", "tests automatiques du code"),
                             ("41", "liens du notebook vers le code utilisé"), ("16 / 16", "bibliothèques aux versions figées")]):
     chiffre(s, 0.6 + i * 3.1, 1.95, 2.9, v, l)
 for i, (t, c) in enumerate([("Reproductible", "données sources et empreintes SHA-256, graine fixe, environnement figé"),
-                            ("Versionné", "historique git ; dépôt public au rendu ; modèle 1.0, paramètres P1"),
+                            ("Versionné", "historique git ; image publiée par version ; modèle 1.0, paramètres P1 ; dépôt public au rendu"),
                             ("Honnête", "test utilisé une seule fois ; 12 limites reconnues, chacune avec sa réponse")]):
     carte(s, 0.6 + i * 4.1, 3.75, 3.85, 1.75, t, c, taille=14)
 texte(s, 0.6, 5.8, 12.1, 0.9, [[G("Conformité : "), N("toutes les exigences de l'énoncé, de C1 à C9, sont couvertes "
@@ -750,16 +763,7 @@ for i, (t, c) in enumerate([
           fond=AMBRE_CLAIR if t in ("Conteneur Docker", "CI et livraison continue") else FOND_CARTE,
           couleur_titre=AMBRE if t in ("Conteneur Docker", "CI et livraison continue") else NUIT)
 texte(s, 0.6, 6.4, 12.1, 0.45, "Reproductible : données versionnées, dépendances et Python figés, graine unique, paramètres "
-      "centralisés. Mise en production validée par un humain (A9).", taille=13, couleur=GRIS, italique=True)
-
-s = reserve("Chaîne de livraison : automatique jusqu'à l'image", ["C9", "C7"],
-            "Tout ce qui précède la mise en production est automatique : tests, construction et publication de l'image, "
-            "étiquetée version et commit. La mise en production ne l'est pas : un nouveau modèle change les fiches des "
-            "acheteurs ; elle passe par le staging en ombre et la validation de la direction des achats. Retour arrière : "
-            "redéployer l'image précédente par son étiquette.")
-image(s, "schema_livraison.png", 0.5, 1.8, 12.3, 4.2)
-mon_choix(s, "livraison continue", "déploiement continu (mise en service automatique)",
-          "un nouveau modèle change les fiches des acheteurs : sa mise en service est une décision métier")
+      "centralisés. Mise en production validée par un humain (chaîne de livraison).", taille=13, couleur=GRIS, italique=True)
 
 s = reserve("Accès et sécurité : le moindre privilège", ["C7", "C2"],
             "Chacun ne voit que ce dont il a besoin. Une étiquette « risque élevé » qui circule peut nuire au fournisseur.")
