@@ -34,6 +34,11 @@ FICHIERS = {
     "models/model.joblib": f"{DEPOT}/blob/{BRANCHE}/models/model.joblib",
     "docs/schema_architecture_cible.py": f"{DEPOT}/blob/{BRANCHE}/docs/schema_architecture_cible.py",
     "presentation/maquette/construire_maquette.py": f"{DEPOT}/blob/{BRANCHE}/presentation/maquette/construire_maquette.py",
+    "docs/fiche_modele.md": f"{DEPOT}/blob/{BRANCHE}/docs/fiche_modele.md",
+    "docs/guide_acheteur.md": f"{DEPOT}/blob/{BRANCHE}/docs/guide_acheteur.md",
+    "pyproject.toml": f"{DEPOT}/blob/{BRANCHE}/pyproject.toml",
+    "requirements.txt": f"{DEPOT}/blob/{BRANCHE}/requirements.txt",
+    "README.md": f"{DEPOT}/blob/{BRANCHE}/README.md",
 }
 # Classes de bibliothèques dont la documentation ne suit pas un modèle d'adresse commun
 DOCS_PRECIS = {"fastapi.testclient.TestClient": "https://fastapi.tiangolo.com/tutorial/testing/"}

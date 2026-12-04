@@ -11,7 +11,9 @@ L'outil estime, pour chaque fournisseur d'un panel, la probabilité d'un risque 
 | Notebook exécuté (texte, code, résultats, journal de bord) | [`notebooks/00_projet_IA_gestion_risque_fournisseur.ipynb`](notebooks/00_projet_IA_gestion_risque_fournisseur.ipynb) |
 | Jeux de données utilisés | [`data/raw/`](data/raw) (sources fournies) ; [`data/gold/`](data/gold) (train et test utilisés par le modèle, avec leur manifeste) ; Bronze et Silver régénérés par le notebook |
 | Modèle sérialisé | [`models/model.joblib`](models/model.joblib) (régression logistique, version 1.0, avec sa fiche d'identité) |
-| Support de présentation | *(ajouté au rendu)* |
+| Support de présentation | [`presentation/presentation_risque_fournisseur.pptx`](presentation/presentation_risque_fournisseur.pptx) (avec notes d'orateur) et sa version [PDF](presentation/presentation_risque_fournisseur.pdf) |
+| Documentation | [fiche du modèle](docs/fiche_modele.md) · [guide de l'acheteur](docs/guide_acheteur.md) · [dictionnaire des données](docs/dictionnaire_donnees.csv) |
+| Maquette de l'interface acheteur | [`presentation/maquette/interface_acheteur.html`](presentation/maquette/interface_acheteur.html) (à ouvrir dans un navigateur) |
 
 ## Résultats clés (jeu de test, 1 000 fournisseurs jamais vus par le modèle)
 
@@ -24,19 +26,24 @@ L'outil estime, pour chaque fournisseur d'un panel, la probabilité d'un risque 
 
 ```
 ├── data/
-│   ├── raw/        sources fournies (CSV)
-│   ├── bronze/     copies datées des sources + empreintes SHA-256 (régénérées)
-│   ├── silver/     données nettoyées, Parquet (régénérées)
-│   └── gold/       train / test utilisés par le modèle, Parquet + manifeste (versionnés)
-├── docs/           dictionnaire des données, schémas
-├── models/         modèle sérialisé
-├── notebooks/      notebook livrable
-├── scripts/        mise à jour des liens vers le code dans le notebook
-├── src/            modules : bronze, silver, gold, modeles, entrainement, scoring, api,
-│                   evaluation, regression, suivi, config
-├── tests/          tests automatiques (pytest)
-└── requirements.txt  versions figées
+│   ├── raw/           sources fournies (CSV), versionnées
+│   ├── bronze/        copies datées des sources + empreintes SHA-256 (régénérées)
+│   ├── silver/        données nettoyées, Parquet (régénérées)
+│   └── gold/          train / test utilisés par le modèle, Parquet + manifeste (versionnés)
+├── docs/              fiche du modèle, guide de l'acheteur, dictionnaire des données, schémas
+├── models/            modèle sérialisé
+├── notebooks/         notebook livrable
+├── presentation/      support de soutenance, maquette de l'interface, graphiques
+├── scripts/           mise à jour des liens vers le code et de la table des matières
+├── src/               modules : bronze, silver, gold, modeles, entrainement, scoring, api, batch,
+│                      evaluation, regression, suivi, config
+├── tests/             tests automatiques (pytest)
+├── pyproject.toml     paquet installable, commande risque-batch
+├── requirements.txt   versions figées
+└── .python-version    Python 3.12
 ```
+
+Reproductibilité : données sources versionnées (empreintes SHA-256), dépendances et version de Python figées, graine unique (`RANDOM_STATE = 42`), paramètres centralisés dans `src/config.py`.
 
 ## Installation et exécution
 
@@ -46,12 +53,14 @@ Python 3.12.
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+pip install -e .
 ```
 
 | Objectif | Commande |
 |---|---|
 | Exécuter tout le notebook | `jupyter nbconvert --to notebook --execute --inplace notebooks/00_projet_IA_gestion_risque_fournisseur.ipynb` |
 | Lancer les tests | `pytest` |
+| Scoring batch du panel (fiches et alertes) | `risque-batch extraction.csv --sortie resultats/ [--precedent resultats/fiches_<date>.csv]` |
 | Démarrer l'API de scoring (contrat v1 : `GET /v1/sante`, `POST /v1/score`) | `uvicorn src.api:app` (documentation sur http://127.0.0.1:8000/docs) |
 | Mettre à jour les liens vers le code | `python scripts/maj_liens_github.py` |
 | Mettre à jour la table des matières | `python scripts/maj_table_des_matieres.py` |
