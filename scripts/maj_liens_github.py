@@ -33,6 +33,7 @@ FICHIERS = {
     "docs/dictionnaire_donnees.csv": f"{DEPOT}/blob/{BRANCHE}/docs/dictionnaire_donnees.csv",
     "models/model.joblib": f"{DEPOT}/blob/{BRANCHE}/models/model.joblib",
     "docs/schema_architecture_cible.py": f"{DEPOT}/blob/{BRANCHE}/docs/schema_architecture_cible.py",
+    "docs/schema_livraison.py": f"{DEPOT}/blob/{BRANCHE}/docs/schema_livraison.py",
     "presentation/maquette/construire_maquette.py": f"{DEPOT}/blob/{BRANCHE}/presentation/maquette/construire_maquette.py",
     "docs/fiche_modele.md": f"{DEPOT}/blob/{BRANCHE}/docs/fiche_modele.md",
     "docs/guide_acheteur.md": f"{DEPOT}/blob/{BRANCHE}/docs/guide_acheteur.md",

@@ -737,20 +737,29 @@ texte(s, 0.6, 6.3, 12.1, 0.5, "Exemple de refus : « champ interdit : risque_def
 
 s = reserve("Du notebook à l'outil : le packaging", ["C6", "C9"],
             "Un modèle dans un notebook n'est pas encore un outil. Six éléments, tous réalisés et testés. Preuves : la CI "
-            "réussit sur une machine Linux vierge ; le conteneur redonne exactement les scores du notebook. Reste hors "
-            "périmètre : le déploiement continu sur l'infrastructure du client.")
+            "réussit sur une machine Linux vierge ; le conteneur redonne exactement les scores du notebook ; l'image est "
+            "publiée automatiquement après les tests. La mise en production reste validée par un humain.")
 for i, (t, c) in enumerate([
         ("Contrat d'interface", "ce que l'API accepte et renvoie ; refus motivé (422) hors contrat"),
         ("Commande batch", "risque-batch : fiches du panel et alertes, chaque mois"),
         ("Paquet installable", "pyproject.toml, version 1.0.0, Python 3.12 figé"),
         ("Conteneur Docker", "le service identique sur tout serveur ; mêmes scores que le notebook"),
-        ("Intégration continue", "45 tests à chaque push, sur une machine vierge : vert"),
+        ("CI et livraison continue", "45 tests à chaque push ; si vert, image publiée (ghcr.io)"),
         ("Documentation", "fiche du modèle, guide de l'acheteur, documentation de l'API")]):
     carte(s, 0.6 + (i % 3) * 4.1, 1.9 + (i // 3) * 2.2, 3.85, 1.95, t, c, taille=15,
-          fond=AMBRE_CLAIR if t in ("Conteneur Docker", "Intégration continue") else FOND_CARTE,
-          couleur_titre=AMBRE if t in ("Conteneur Docker", "Intégration continue") else NUIT)
+          fond=AMBRE_CLAIR if t in ("Conteneur Docker", "CI et livraison continue") else FOND_CARTE,
+          couleur_titre=AMBRE if t in ("Conteneur Docker", "CI et livraison continue") else NUIT)
 texte(s, 0.6, 6.4, 12.1, 0.45, "Reproductible : données versionnées, dépendances et Python figés, graine unique, paramètres "
-      "centralisés. Hors périmètre : le déploiement continu (infrastructure du client).", taille=13, couleur=GRIS, italique=True)
+      "centralisés. Mise en production validée par un humain (A9).", taille=13, couleur=GRIS, italique=True)
+
+s = reserve("Chaîne de livraison : automatique jusqu'à l'image", ["C9", "C7"],
+            "Tout ce qui précède la mise en production est automatique : tests, construction et publication de l'image, "
+            "étiquetée version et commit. La mise en production ne l'est pas : un nouveau modèle change les fiches des "
+            "acheteurs ; elle passe par le staging en ombre et la validation de la direction des achats. Retour arrière : "
+            "redéployer l'image précédente par son étiquette.")
+image(s, "schema_livraison.png", 0.5, 1.8, 12.3, 4.2)
+mon_choix(s, "livraison continue", "déploiement continu (mise en service automatique)",
+          "un nouveau modèle change les fiches des acheteurs : sa mise en service est une décision métier")
 
 s = reserve("Accès et sécurité : le moindre privilège", ["C7", "C2"],
             "Chacun ne voit que ce dont il a besoin. Une étiquette « risque élevé » qui circule peut nuire au fournisseur.")

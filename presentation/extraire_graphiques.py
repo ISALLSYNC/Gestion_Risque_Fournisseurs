@@ -32,7 +32,7 @@ GRAPHIQUES = {
     "expl_cat": "eda_categorielles.png",
     "s94_graphe": "homogeneite_groupes.png",
 }
-SCHEMAS = ["schema_mise_en_place.png", "schema_architecture_cible.png"]
+SCHEMAS = ["schema_mise_en_place.png", "schema_architecture_cible.png", "schema_livraison.png"]
 
 
 def main() -> None:

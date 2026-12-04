@@ -79,8 +79,8 @@ Chaque score se décompose exactement en contributions des variables (régressio
 
 - Décision humaine, aucune action automatique ; deux niveaux d'alerte gradués ; données manquantes signalées ; droit de réponse du fournisseur (contestation pendant 30 jours) ; contrat d'interface qui refuse les entrées invalides, les champs de fuite et les données personnelles.
 - Suivi mensuel de la dérive des données et des scores, **par segment** (catégorie, taille, localisation) ; mesure de la performance réelle un an après ; réentraînement sur déclencheur (ROC-AUC < 0,815, rappel < 63 %, Brier > 0,135, plus de 40 % de ruptures non signalées, écart d'équité).
-- Cycle de vie : candidat → staging (en ombre) → production → archivage ; validation de la mise en service par la direction des achats.
+- Cycle de vie : candidat → staging (en ombre) → production → archivage ; validation de la mise en service par la direction des achats ; retour arrière par redéploiement de l'image précédente.
 
 ## Reproductibilité
 
-Python 3.12 (`.python-version`) ; dépendances figées (`requirements.txt`, `pyproject.toml`) ; graine unique 42 (`src/config.py`) ; données sources versionnées avec empreintes SHA-256 ; jeux d'entraînement et de test livrés (`data/gold/`) ; 45 tests automatiques (`pytest`), lancés à chaque modification par l'intégration continue ; conteneur Docker du service (`Dockerfile`), qui redonne exactement les scores du notebook.
+Python 3.12 (`.python-version`) ; dépendances figées (`requirements.txt`, `pyproject.toml`) ; graine unique 42 (`src/config.py`) ; données sources versionnées avec empreintes SHA-256 ; jeux d'entraînement et de test livrés (`data/gold/`) ; 45 tests automatiques (`pytest`), lancés à chaque modification par l'intégration continue ; conteneur Docker du service (`Dockerfile`), qui redonne exactement les scores du notebook, construit et publié automatiquement après les tests (livraison continue : `ghcr.io/isallsync/risque-fournisseur`, étiqueté version et commit).

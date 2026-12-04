@@ -40,7 +40,7 @@ L'outil estime, pour chaque fournisseur d'un panel, la probabilité d'un risque 
 ├── src/               modules : bronze, silver, gold, modeles, entrainement, scoring, api, batch,
 │                      evaluation, regression, suivi, config
 ├── tests/             tests automatiques (pytest)
-├── .github/workflows/ intégration continue (tests à chaque push)
+├── .github/workflows/ CI (tests à chaque push) et livraison continue (image publiée)
 ├── Dockerfile         conteneur du service (API, commande batch, modèle)
 ├── pyproject.toml     paquet installable, commande risque-batch
 ├── requirements.txt   versions figées
@@ -67,6 +67,7 @@ pip install -e .
 | Scoring batch du panel (fiches et alertes) | `risque-batch extraction.csv --sortie resultats/ [--precedent resultats/fiches_<date>.csv]` |
 | Démarrer l'API de scoring (contrat v1 : `GET /v1/sante`, `POST /v1/score`) | `uvicorn src.api:app` (documentation sur http://127.0.0.1:8000/docs) |
 | Construire et lancer le conteneur | `docker build -t risque-fournisseur:1.0 .` puis `docker run -p 8000:8000 risque-fournisseur:1.0` |
+| Récupérer l'image publiée (livraison continue) | `docker pull ghcr.io/isallsync/risque-fournisseur:1.0.0` (construite et publiée automatiquement sur la branche principale, après les tests) |
 | Mettre à jour les liens vers le code | `python scripts/maj_liens_github.py` |
 | Mettre à jour la table des matières | `python scripts/maj_table_des_matieres.py` |
 
