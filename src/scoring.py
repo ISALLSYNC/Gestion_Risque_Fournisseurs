@@ -97,7 +97,8 @@ def preparer(brut: pd.DataFrame, referentiel_brut: pd.DataFrame) -> pd.DataFrame
         if col not in brut.columns:
             brut[col] = np.nan
     brut = brut[COLONNES_SOURCE].astype("object").where(brut[COLONNES_SOURCE].notna(), np.nan)
-    brut = brut.map(lambda v: v if pd.isna(v) else str(v))
+    # même type texte que le Bronze, y compris pour une colonne entièrement absente
+    brut = brut.map(lambda v: v if pd.isna(v) else str(v)).astype("str")
     silver, ref = construire_silver(brut, referentiel_brut)
     df = creer_variables(joindre_referentiel(silver, ref))
     for col in VARIABLES_NUMERIQUES:

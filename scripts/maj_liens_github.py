@@ -38,7 +38,7 @@ FICHIERS = {
 # Classes de bibliothèques dont la documentation ne suit pas un modèle d'adresse commun
 DOCS_PRECIS = {"fastapi.testclient.TestClient": "https://fastapi.tiangolo.com/tutorial/testing/"}
 # Points d'accès de l'API cités dans le texte -> fonction qui les implémente (src/api.py)
-ROUTES = {"GET /sante": "sante", "POST /score": "score"}
+ROUTES = {"GET /v1/sante": "sante", "POST /v1/score": "score"}
 
 
 def index_du_projet() -> dict:

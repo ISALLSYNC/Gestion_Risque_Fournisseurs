@@ -539,7 +539,7 @@ puces(s, 9.05, 1.85, 3.75, 5.0, [
     [G("Agir : "), N("actions selon le niveau, délai avec marge")],
     [G("Répondre : "), N("retour de l'acheteur, contestation du fournisseur")],
     [G("Tracer : "), N("versions du modèle et des paramètres, date")],
-    [G("Derrière : "), N("modèle sérialisé, API /score, même chaîne Silver → Gold")]], taille=14)
+    [G("Derrière : "), N("modèle sérialisé, API /v1/score avec un contrat d'interface, même chaîne Silver → Gold")]], taille=14)
 
 # ---------------------------------------------------------------- Architecture
 s = diapo("Une architecture intégrée au SRM", ["C7"],
@@ -719,6 +719,21 @@ tableau(s, 0.6, 1.9, 7.2, 4.5, ["Champ", "Pourquoi"], [2.6, 4.6], [
 carte(s, 8.2, 1.9, 4.5, 4.5, "Ordre : niveau, puis priorité", [
     "priorité = probabilité × poids (1, 2, 3)", "une file par niveau : actions lourdes / surveillance",
     "évite qu'un fournisseur à 0,88 passe derrière un fournisseur à 0,32"], taille=15)
+
+s = reserve("Le contrat d'interface de l'API (v1)", ["C6", "C7"],
+            "Le contrat dit à la DSI exactement quoi envoyer et quoi recevoir. Il protège le modèle : une entrée hors "
+            "contrat est refusée (422, motif en clair) au lieu de produire un score faux. La fuite est bloquée dès l'entrée.")
+tableau(s, 0.6, 1.85, 12.1, 4.3, ["Élément", "Règle"], [2.8, 9.3], [
+    ("Points d'accès", "GET /v1/sante · POST /v1/score"),
+    ("Obligatoires", "fournisseur_id, categorie_achat"),
+    ("Facultatifs", "15 variables sources ; une absence est remplacée par la médiane et signalée"),
+    ("Valeurs", "brutes acceptées (« 54,2 % », « 1 200 k€ », « oui ») : la chaîne Silver convertit"),
+    ("Interdits", "résultats connus après coup (fuite) ; code acheteur et commentaire (RGPD)"),
+    ("Refus (422)", "champ inconnu ou manquant, catégorie inconnue, valeur non numérique ou hors plage"),
+    ("Sortie", "une fiche typée par fournisseur, triée par niveau puis par priorité"),
+    ("Version", "/v1 : un changement de contrat crée une version 2 sans casser l'intégration")], taille=14)
+texte(s, 0.6, 6.3, 12.1, 0.5, "Exemple de refus : « champ interdit : risque_defaut (cible du modèle, connue après coup) »",
+      taille=14, couleur=GRIS, italique=True)
 
 s = reserve("Accès et sécurité : le moindre privilège", ["C7", "C2"],
             "Chacun ne voit que ce dont il a besoin. Une étiquette « risque élevé » qui circule peut nuire au fournisseur.")

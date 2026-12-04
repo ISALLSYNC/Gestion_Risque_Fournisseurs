@@ -52,7 +52,7 @@ pip install -r requirements.txt
 |---|---|
 | Exécuter tout le notebook | `jupyter nbconvert --to notebook --execute --inplace notebooks/00_projet_IA_gestion_risque_fournisseur.ipynb` |
 | Lancer les tests | `pytest` |
-| Démarrer l'API de scoring | `uvicorn src.api:app` (documentation sur http://127.0.0.1:8000/docs) |
+| Démarrer l'API de scoring (contrat v1 : `GET /v1/sante`, `POST /v1/score`) | `uvicorn src.api:app` (documentation sur http://127.0.0.1:8000/docs) |
 | Mettre à jour les liens vers le code | `python scripts/maj_liens_github.py` |
 | Mettre à jour la table des matières | `python scripts/maj_table_des_matieres.py` |
 

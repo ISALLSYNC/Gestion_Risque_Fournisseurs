@@ -64,18 +64,39 @@ def test_fiche_priorite_niveau_contestation_manquants(contexte):
     assert "Santé financière" in ligne["donnees_manquantes"]
 
 
-def test_api(contexte, monkeypatch):
+def test_api_contrat(contexte, monkeypatch):
+    """Contrat d'interface v1 : demande conforme acceptée ; tout écart refusé (422) avec un message explicite."""
+    import copy
     monkeypatch.setattr(api, "charger", lambda: contexte["artefact"])
     api.artefact.cache_clear()
     client = TestClient(api.app)
-    assert client.get("/sante").json()["statut"] == "ok"
-    corps = {"fournisseurs": contexte["echantillon"].head(3).astype(object)
-             .where(contexte["echantillon"].head(3).notna(), None).to_dict(orient="records")}
-    reponse = client.post("/score", json=corps)
+    assert client.get("/v1/sante").json()["version_api"] == api.VERSION_API
+    trois = contexte["echantillon"].head(3)
+    trois = trois[[c for c in trois.columns if c in api.CHAMPS_CONTRAT]]
+    corps = {"fournisseurs": trois.astype(object).where(trois.notna(), None).to_dict(orient="records")}
+    reponse = client.post("/v1/score", json=corps)
     assert reponse.status_code == 200 and len(reponse.json()["fiches"]) == 3
-    corps["fournisseurs"][0]["categorie_achat"] = "Catégorie inconnue"
-    assert client.post("/score", json=corps).status_code == 422
+    assert set(reponse.json()["fiches"][0]) == set(api.FicheScoring.model_fields)
+    cas = {"champ interdit": ("risque_defaut", "1"), "champ inconnu": ("couleur_logo", "Bleu"),
+           "plage": ("sante_financiere_note", "150"), "n'est pas un nombre": ("nb_litiges_12m", "beaucoup")}
+    for attendu, (champ, valeur) in cas.items():
+        demande = copy.deepcopy(corps)
+        demande["fournisseurs"][0][champ] = valeur
+        refus = client.post("/v1/score", json=demande)
+        assert refus.status_code == 422 and attendu in " ".join(refus.json()["detail"]), attendu
+    demande = copy.deepcopy(corps)
+    del demande["fournisseurs"][0]["categorie_achat"]
+    assert "obligatoire" in " ".join(client.post("/v1/score", json=demande).json()["detail"])
+    demande = copy.deepcopy(corps)
+    demande["fournisseurs"][0]["categorie_achat"] = "Catégorie inconnue"
+    assert client.post("/v1/score", json=demande).status_code == 422
     api.artefact.cache_clear()
+
+
+def test_preparation_avec_colonnes_texte_absentes(contexte):
+    """Une colonne texte facultative entièrement absente ne doit pas empêcher le scoring."""
+    brut = contexte["echantillon"].drop(columns=["jour_referencement", "date_referencement", "commentaire_acheteur"])
+    assert len(scorer(brut, contexte["artefact"])) == len(contexte["echantillon"])
 
 
 def test_alertes_changement_niveau(contexte):
