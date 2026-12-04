@@ -1,7 +1,12 @@
-# Intégration continue : à chaque push et pull request, les tests du projet sont lancés sur une machine
-# vierge de GitHub, avec la version de Python et les dépendances figées du dépôt. Un échec signale une
-# régression ou un oubli dans les dépendances avant qu'il n'atteigne la production.
-name: tests
+# Intégration et livraison continues (CI / CD).
+# 1. Intégration continue : à chaque push et pull request, les tests du projet sont lancés sur une machine
+#    vierge, avec la version de Python et les dépendances figées du dépôt.
+# 2. Livraison continue : sur la branche principale, et seulement si les tests passent, l'image Docker du
+#    service est construite et publiée dans le registre de conteneurs de GitHub, étiquetée avec la version du
+#    paquet et l'identifiant du commit. Chaque version validée devient un artefact prêt à déployer et traçable.
+# La mise en production n'est PAS automatique : elle passe par le staging (en ombre) et la validation de la
+# direction des achats (cycle de vie, section 13.4 du notebook).
+name: tests et livraison
 
 on:
   push:
@@ -30,3 +35,40 @@ jobs:
 
       - name: Lancer les tests
         run: pytest -q
+
+  livraison:
+    needs: tests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Lire la version du paquet
+        id: version
+        run: echo "version=$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')" >> "$GITHUB_OUTPUT"
+
+      - name: Se connecter au registre de conteneurs de GitHub
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construire et publier l'image du service
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/isallsync/risque-fournisseur:${{ steps.version.outputs.version }}
+            ghcr.io/isallsync/risque-fournisseur:${{ github.sha }}
+            ghcr.io/isallsync/risque-fournisseur:latest
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.version.outputs.version }}
