@@ -1,6 +1,6 @@
 {
   "version_bronze_source": "20261123_113014",
-  "date_construction": "2026-12-04T10:38:35",
+  "date_construction": "2026-12-08T10:40:05",
   "separation": {
     "test_size": 0.2,
     "random_state": 42,
