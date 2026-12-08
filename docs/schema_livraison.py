@@ -44,7 +44,7 @@ ax.plot([7.05, 7.05], [1.0, 5.75], color="#9ca3af", lw=1.2, linestyle=":")
 y, h, w = 2.4, 2.0, 2.1
 etapes = [
     (0.2, "1. Code", ["push sur git", "(GitHub)"], "#f3f4f6", "#9ca3af"),
-    (2.45, "2. Tests (CI)", ["45 tests", "machine vierge", "échec : arrêt"], "#dbeafe", "#3b6fd4"),
+    (2.45, "2. Tests (CI)", ["53 tests", "machine vierge", "échec : arrêt"], "#dbeafe", "#3b6fd4"),
     (4.7, "3. Image publiée", ["image Docker", "registre ghcr.io", "version + commit"], "#dbeafe", "#3b6fd4"),
     (7.3, "4. Staging", ["en ombre :", "scores non affichés", "alertes comparées"], "#fef3c7", "#c99a06"),
     (9.55, "5. Validation", ["direction", "des achats", "équité, performance"], "#fde8e8", "#c44e52"),

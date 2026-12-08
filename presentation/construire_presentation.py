@@ -561,7 +561,7 @@ mon_choix(s, "revue annuelle, batch mensuel, scoring à la demande (contrat, con
 # ---------------------------------------------------------------- Livrer
 s = diapo("Livrer sans risque : la production reste une décision humaine", ["C6", "C7"],
           "Le modèle est empaqueté : contrat d'API, commande batch, paquet, conteneur, documentation. Tout ce qui précède la "
-          "mise en production est automatique : à chaque push, 45 tests sur une machine vierge ; si c'est vert, l'image "
+          "mise en production est automatique : à chaque push, 53 tests sur une machine vierge ; si c'est vert, l'image "
           "Docker est construite et publiée, étiquetée version et commit. La mise en production ne l'est pas : un nouveau "
           "modèle change les fiches des acheteurs ; elle passe par le staging en ombre et la validation de la direction "
           "des achats. Retour arrière : redéployer l'image précédente par son étiquette. Détail du packaging : réserve.")
@@ -617,11 +617,11 @@ s = diapo("Une démarche traçable et vérifiable", ["C1 → C9"],
           "La méthode compte autant que le modèle. Chaque décision est tracée dans le journal de bord (constat, décision, "
           "justification). Le code est testé automatiquement, versionné dans git, et chaque fonction est reliée à son code. "
           "Tout est reproductible : données avec empreintes, versions figées, test utilisé une seule fois.")
-for i, (v, l) in enumerate([("54", "décisions tracées dans le journal de bord"), ("45", "tests automatiques du code"),
+for i, (v, l) in enumerate([("55", "décisions tracées dans le journal de bord"), ("53", "tests automatiques du code"),
                             ("41", "liens du notebook vers le code utilisé"), ("16 / 16", "bibliothèques aux versions figées")]):
     chiffre(s, 0.6 + i * 3.1, 1.95, 2.9, v, l)
 for i, (t, c) in enumerate([("Reproductible", "données sources et empreintes SHA-256, graine fixe, environnement figé"),
-                            ("Versionné", "historique git ; image publiée par version ; modèle 1.0, paramètres P1 ; dépôt public au rendu"),
+                            ("Versionné", "version rendue figée (étiquette v1.0) ; structure vérifiée par un test ; image publiée par version"),
                             ("Honnête", "test utilisé une seule fois ; 12 limites reconnues, chacune avec sa réponse")]):
     carte(s, 0.6 + i * 4.1, 3.75, 3.85, 1.75, t, c, taille=14)
 texte(s, 0.6, 5.8, 12.1, 0.9, [[G("Conformité : "), N("toutes les exigences de l'énoncé, de C1 à C9, sont couvertes "
@@ -757,7 +757,7 @@ for i, (t, c) in enumerate([
         ("Commande batch", "risque-batch : fiches du panel et alertes, chaque mois"),
         ("Paquet installable", "pyproject.toml, version 1.0.0, Python 3.12 figé"),
         ("Conteneur Docker", "le service identique sur tout serveur ; mêmes scores que le notebook"),
-        ("CI et livraison continue", "45 tests à chaque push ; si vert, image publiée (ghcr.io)"),
+        ("CI et livraison continue", "53 tests à chaque push ; si vert, image publiée (ghcr.io)"),
         ("Documentation", "fiche du modèle, guide de l'acheteur, documentation de l'API")]):
     carte(s, 0.6 + (i % 3) * 4.1, 1.9 + (i // 3) * 2.2, 3.85, 1.95, t, c, taille=15,
           fond=AMBRE_CLAIR if t in ("Conteneur Docker", "CI et livraison continue") else FOND_CARTE,
